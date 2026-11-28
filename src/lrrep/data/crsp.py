@@ -449,7 +449,7 @@ def run(fake: bool = False) -> None:
     Existing datasets are never overwritten. Monthly data
     must be available before daily extraction can begin.
 
-    Earnings dates remain pending authorized CCM access.
+    Earnings dates are pulled with a CUSIP link (no CCM access needed).
     """
     if fake:
         print("crsp: fake files come from `make fake`; nothing to do")
@@ -495,83 +495,107 @@ def run(fake: bool = False) -> None:
         validate(load("earnings_dates"), "earnings_dates")
         print("earnings_dates: existing dataset validated")
     else:
-        print(
-            "earnings_dates: unavailable. "
-            "Requires authorized WRDS CCM access."
-        )
+        import wrds
+
+        start, end = earnings_window()
+        db = wrds.Connection()
+        try:
+            save(pull_earnings_dates(db, start, end), "earnings_dates")
+            print(earnings_match_rate(db, start, end).to_string(index=False))
+        finally:
+            db.close()
+        print("earnings_dates: pulled (CUSIP link) and saved")
 
     print("Member 2 pipeline finished.")
 
 
 # ---------------------------------------------------------------- extension and report additions
 
+# Compustat quarterly records kept for announcement dates (standard industrial, domestic, consolidated).
+_FUNDQ_FILTER = """
+    f.rdq BETWEEN %(start)s AND %(end)s
+    AND f.rdq IS NOT NULL
+    AND f.indfmt = 'INDL' AND f.datafmt = 'STD'
+    AND f.popsrc = 'D' AND f.consol = 'C'
+"""
+
+# gvkey -> permno through the 8-digit CUSIP. Our WRDS accounts cannot read the CCM link tables
+# (crsp.ccmxpf_lnkhist / ccmxpf_linktable: "permission denied for schema crsp_a_ccm"), so we match
+# the Compustat issue CUSIP (comp.security) to CRSP's historical 8-digit CUSIP valid on the
+# announcement date, from the CIZ names table crsp.stksecurityinfohist (`cusip`, not `hdrcusip`).
+# The legacy crsp.stocknames.ncusip gives the same links (0.03% differ) but stops at 2024-12.
+# See docs/DEVIATIONS.md.
+_CUSIP_LINK = """
+    JOIN comp.security AS c
+        ON f.gvkey = c.gvkey
+       AND c.cusip IS NOT NULL
+    JOIN crsp.stksecurityinfohist AS s
+        ON SUBSTR(c.cusip, 1, 8) = s.cusip
+       AND f.rdq BETWEEN s.secinfostartdt AND s.secinfoenddt
+"""
+
+
+def clean_earnings_dates(raw: pd.DataFrame) -> pd.DataFrame:
+    """Coerce a (permno, rdq) pull to the earnings_dates contract: int permno, datetime rdq,
+    no missing values, one row per (permno, rdq), sorted."""
+    df = raw[["permno", "rdq"]].copy()
+    df["permno"] = pd.to_numeric(df["permno"], errors="coerce")
+    df["rdq"] = pd.to_datetime(df["rdq"], errors="coerce")
+    # One announcement can appear in several Compustat rows (restatements, several issues of a
+    # firm sharing a share class). Keep one row per stock and date. A firm with several share
+    # classes keeps every permno: the announcement is news for all of them.
+    df = df.dropna(subset=["permno", "rdq"]).drop_duplicates(["permno", "rdq"])
+    df["permno"] = df["permno"].astype("int64")
+    return df.sort_values(["permno", "rdq"]).reset_index(drop=True)
+
+
 def pull_earnings_dates(db, start: str, end: str) -> pd.DataFrame:
     """EXTENSION (cash-flow news test, used by Member 4): quarterly earnings announcement dates.
 
-    Compustat quarterly fundamentals (comp.fundq: gvkey, datadate, rdq) linked to CRSP permno with the
-    CRSP-Compustat merged link table (crsp.ccmxpf_linktable or crsp.ccmxpf_lnkhist; keep linktype in
-    ('LU','LC') and linkprim in ('P','C'), with rdq between linkdt and linkenddt).
-    Return the earnings_dates contract: permno, rdq (datetime). Drop missing rdq and duplicates.
+    rdq from Compustat quarterly fundamentals (comp.fundq), linked to CRSP permno by 8-digit CUSIP
+    (comp.security.cusip -> crsp.stksecurityinfohist.cusip, secinfostartdt <= rdq <= secinfoenddt) as the
+    CCM link table is not in our WRDS subscription. Returns the earnings_dates contract.
     """
-
-    query = """
-        SELECT DISTINCT
-            l.lpermno AS permno,
-            f.rdq
+    query = f"""
+        SELECT DISTINCT s.permno, f.rdq
         FROM comp.fundq AS f
-        INNER JOIN crsp.ccmxpf_lnkhist AS l
-            ON TRIM(f.gvkey) = TRIM(l.gvkey)
-            AND f.rdq >= l.linkdt
-            AND (
-                l.linkenddt IS NULL
-                OR f.rdq <= l.linkenddt
-            )
-        WHERE f.rdq BETWEEN %(start)s AND %(end)s
-          AND f.rdq IS NOT NULL
-          AND l.lpermno IS NOT NULL
-          AND l.linktype IN ('LU', 'LC')
-          AND l.linkprim IN ('P', 'C')
-        ORDER BY permno, rdq
+        {_CUSIP_LINK}
+        WHERE {_FUNDQ_FILTER}
+        ORDER BY s.permno, f.rdq
     """
+    raw = db.raw_sql(query, params={"start": start, "end": end}, date_cols=["rdq"])
+    return clean_earnings_dates(raw)
 
-    df = db.raw_sql(
-        query,
-        params={
-            "start": start,
-            "end": end,
-        },
-        date_cols=["rdq"],
-    )
 
-    # Standardize data types.
-    df["permno"] = pd.to_numeric(
-        df["permno"], errors="coerce"
-    )
+def earnings_match_rate(db, start: str, end: str) -> pd.DataFrame:
+    """Share of Compustat announcements (distinct gvkey, rdq) that the CUSIP link maps to at least
+    one permno, by decade and overall. Report it in docs/status/member-2.md."""
+    query = f"""
+        WITH ann AS (
+            SELECT DISTINCT f.gvkey, f.rdq FROM comp.fundq AS f WHERE {_FUNDQ_FILTER}
+        ),
+        linked AS (
+            SELECT DISTINCT f.gvkey, f.rdq FROM comp.fundq AS f {_CUSIP_LINK} WHERE {_FUNDQ_FILTER}
+        )
+        SELECT (EXTRACT(YEAR FROM a.rdq)::int / 10) * 10 AS decade,
+               COUNT(*) AS announcements,
+               COUNT(l.gvkey) AS linked
+        FROM ann AS a
+        LEFT JOIN linked AS l ON a.gvkey = l.gvkey AND a.rdq = l.rdq
+        GROUP BY 1
+        ORDER BY 1
+    """
+    out = db.raw_sql(query, params={"start": start, "end": end})
+    out.loc[len(out)] = ["all", out["announcements"].sum(), out["linked"].sum()]
+    out["match_rate"] = out["linked"] / out["announcements"]
+    return out
 
-    df["rdq"] = pd.to_datetime(
-        df["rdq"], errors="coerce"
-    )
 
-    # Remove missing identifiers and dates.
-    df = df.dropna(
-        subset=["permno", "rdq"]
-    ).copy()
-
-    # A security can have multiple Compustat records
-    # referring to the same earnings announcement.
-    df = df.drop_duplicates(
-        subset=["permno", "rdq"]
-    )
-
-    # Match the required contract types.
-    df["permno"] = df["permno"].astype("int64")
-
-    df = df.sort_values(
-        ["permno", "rdq"]
-    ).reset_index(drop=True)
-
-    return df[["permno", "rdq"]]
-
+def earnings_window() -> tuple[str, str]:
+    """Pull window for announcement dates: from the start of the data history to the sample end."""
+    start = pd.Period(CFG["sample"]["history_start"], "M").start_time
+    end = pd.Period(CFG["sample"]["end"], "M").end_time
+    return start.strftime("%Y-%m-%d"), end.strftime("%Y-%m-%d")
 
 
 def summary_stats(crsp_monthly: pd.DataFrame) -> pd.DataFrame:

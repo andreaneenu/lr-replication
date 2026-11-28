@@ -2,6 +2,15 @@
 
 Update at the end of every work session (newest entry on top). Only Member 2 edits this file.
 
+## 2026-11-28 (earnings dates, done by Snehal on Member 2's behalf; please review)
+
+- **Done:**
+  - `pull_earnings_dates()` now links gvkey to permno by 8-digit CUSIP (`comp.security` to CIZ `crsp.stksecurityinfohist`), because CCM is not readable on our WRDS accounts. `run()` calls it when `earnings_dates.parquet` is missing and prints the match rate.
+  - Real pull, 1974-01 to 2025-12: 722,933 rows, 22,079 permnos, rdq 1974-01-03 to 2025-12-31 (2025: 18,300 rows). Legacy `crsp.stocknames` gives the same links for 1974-2024 (704,508 shared rows, 100 legacy-only, 125 CIZ-only) but has no 2025.
+  - Match rate (distinct gvkey-rdq in fundq that get a permno): 1974-79 61.1%, 1980s 62.0%, 1990s 61.8%, 2000s 46.9%, 2010s 46.3%, 2020-25 58.1%, overall 53.4%. The denominator includes Compustat firms with no CRSP stock, so this understates coverage of our universe.
+- **Next:** check coverage of the crsp_monthly universe (share of eligible permnos with an rdq); move `sample.end` to 2025-12 via a contract-change PR so `run()` pulls 2025.
+- **Files delivered to the shared folder:** `earnings_dates.parquet` (from Snehal's machine; to be copied to the shared folder).
+
 ## 2026-11-26
 
 - **Done:**

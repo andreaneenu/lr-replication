@@ -23,3 +23,42 @@ def test_build_monthly_delisting_size_and_universe():
         assert np.isclose(out.loc[2, "ret"], -0.30)                    # missing ret -> dlret
         assert np.isclose(out.loc[3, "ret"], 1.02 * 0.5 - 1)           # compounded with dlret
         assert np.isclose(out.loc[1, "exret"], 0.10 - 0.005)
+
+
+class _FakeDB:
+    """Stands in for wrds.Connection: records the query and returns a canned frame."""
+    def __init__(self, frame):
+        self.frame, self.queries = frame, []
+
+    def raw_sql(self, query, params=None, date_cols=None):
+        self.queries.append((query, params))
+        return self.frame.copy()
+
+
+def test_earnings_dates_cusip_link_cleans_to_contract():
+    from lrrep.data.crsp import clean_earnings_dates, pull_earnings_dates
+
+    raw = pd.DataFrame({
+        "permno": [20.0, 10.0, 10.0, None, 30.0, 31.0],
+        "rdq": ["2001-05-02", "2001-02-01", "2001-02-01", "2001-03-01", None, "2001-04-15"],
+    })
+    out = clean_earnings_dates(raw)
+    validate(out, "earnings_dates")
+    assert list(out["permno"]) == [10, 20, 31]            # NA dropped, duplicate dropped, sorted
+    assert out["permno"].dtype == "int64"
+
+    db = _FakeDB(raw)
+    pulled = pull_earnings_dates(db, "1974-01-01", "2025-12-31")
+    pd.testing.assert_frame_equal(pulled, out)
+    sql, params = db.queries[0]
+    assert "ccmxpf" not in sql and "crsp.stksecurityinfohist" in sql and "SUBSTR(c.cusip, 1, 8)" in sql
+    assert params == {"start": "1974-01-01", "end": "2025-12-31"}
+
+
+def test_earnings_window_follows_config():
+    from lrrep.config import CFG
+    from lrrep.data.crsp import earnings_window
+
+    start, end = earnings_window()
+    assert start.startswith(CFG["sample"]["history_start"])
+    assert end.startswith(CFG["sample"]["end"])
