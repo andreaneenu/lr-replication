@@ -1,0 +1,76 @@
+spec,term,Mean,NW t-stat
+1974-01..2021-12 (paper) | mu_rf [main] | mu only,const,0.008221347664011185,3.9563137768729053
+1974-01..2021-12 (paper) | mu_rf [main] | mu only,mu,0.5580182357007631,4.980099505794327
+1974-01..2021-12 (paper) | mu_rf [main] | mu only,R2 (avg),0.01658527851791676,
+1974-01..2021-12 (paper) | mu_rf [main] | mu only,N stocks (avg),1981.1024305555557,
+1974-01..2021-12 (paper) | mu_rf [main] | mu only,N months,576.0,
+1974-01..2021-12 (paper) | mu_rf [main] | mu + 5 betas,const,0.006163675754821673,4.175329819955646
+1974-01..2021-12 (paper) | mu_rf [main] | mu + 5 betas,mu,0.5270550802456413,6.166362098443437
+1974-01..2021-12 (paper) | mu_rf [main] | mu + 5 betas,R2 (avg),0.09594297709871608,
+1974-01..2021-12 (paper) | mu_rf [main] | mu + 5 betas,N stocks (avg),1889.1909722222222,
+1974-01..2021-12 (paper) | mu_rf [main] | mu + 5 betas,N months,576.0,
+1974-01..2021-12 (paper) | mu_rf [main] | mu + 50 betas,const,0.006091033507564009,4.1773227762190785
+1974-01..2021-12 (paper) | mu_rf [main] | mu + 50 betas,mu,0.5235956465511531,7.229433636206065
+1974-01..2021-12 (paper) | mu_rf [main] | mu + 50 betas,R2 (avg),0.16281083668010762,
+1974-01..2021-12 (paper) | mu_rf [main] | mu + 50 betas,N stocks (avg),1889.1909722222222,
+1974-01..2021-12 (paper) | mu_rf [main] | mu + 50 betas,N months,576.0,
+1974-01..2021-12 (paper) | mu_lasso | mu only,const,0.00465733300036158,1.9542659495377577
+1974-01..2021-12 (paper) | mu_lasso | mu only,mu,0.7337144621878924,6.181734337257479
+1974-01..2021-12 (paper) | mu_lasso | mu only,R2 (avg),0.008796303411210158,
+1974-01..2021-12 (paper) | mu_lasso | mu only,N stocks (avg),1981.1024305555557,
+1974-01..2021-12 (paper) | mu_lasso | mu only,N months,576.0,
+1974-01..2021-12 (paper) | mu_lasso | mu + 5 betas,const,0.0019433790447550895,1.0192722145451016
+1974-01..2021-12 (paper) | mu_lasso | mu + 5 betas,mu,0.8743798628260694,6.6817785757146915
+1974-01..2021-12 (paper) | mu_lasso | mu + 5 betas,R2 (avg),0.0945406016339328,
+1974-01..2021-12 (paper) | mu_lasso | mu + 5 betas,N stocks (avg),1889.1909722222222,
+1974-01..2021-12 (paper) | mu_lasso | mu + 5 betas,N months,576.0,
+1974-01..2021-12 (paper) | mu_lasso | mu + 50 betas,const,0.0020635059505950916,1.1325481715058296
+1974-01..2021-12 (paper) | mu_lasso | mu + 50 betas,mu,0.8305060515647273,6.723994309625878
+1974-01..2021-12 (paper) | mu_lasso | mu + 50 betas,R2 (avg),0.16207477358813968,
+1974-01..2021-12 (paper) | mu_lasso | mu + 50 betas,N stocks (avg),1889.1909722222222,
+1974-01..2021-12 (paper) | mu_lasso | mu + 50 betas,N months,576.0,
+1974-01..2021-12 (paper) | mu_ols | mu only,const,0.006168469845702988,2.7135669602133223
+1974-01..2021-12 (paper) | mu_ols | mu only,mu,0.38298293828616026,4.584292967150366
+1974-01..2021-12 (paper) | mu_ols | mu only,R2 (avg),0.013152580284857267,
+1974-01..2021-12 (paper) | mu_ols | mu only,N stocks (avg),1981.1024305555557,
+1974-01..2021-12 (paper) | mu_ols | mu only,N months,576.0,
+1974-01..2021-12 (paper) | mu_ols | mu + 5 betas,const,0.003846533401215509,2.4065912794159368
+1974-01..2021-12 (paper) | mu_ols | mu + 5 betas,mu,0.4648588590956694,7.49494292910415
+1974-01..2021-12 (paper) | mu_ols | mu + 5 betas,R2 (avg),0.09583975402031143,
+1974-01..2021-12 (paper) | mu_ols | mu + 5 betas,N stocks (avg),1889.1909722222222,
+1974-01..2021-12 (paper) | mu_ols | mu + 5 betas,N months,576.0,
+1974-01..2021-12 (paper) | mu_ols | mu + 50 betas,const,0.003707143765164219,2.398914251452578
+1974-01..2021-12 (paper) | mu_ols | mu + 50 betas,mu,0.4459609012133552,8.635917778181772
+1974-01..2021-12 (paper) | mu_ols | mu + 50 betas,R2 (avg),0.1629359895263073,
+1974-01..2021-12 (paper) | mu_ols | mu + 50 betas,N stocks (avg),1889.1909722222222,
+1974-01..2021-12 (paper) | mu_ols | mu + 50 betas,N months,576.0,
+1974-01..2024-12 (extension) | mu_rf [main] | mu only,const,0.007715276971687275,3.8163562261329704
+1974-01..2024-12 (extension) | mu_rf [main] | mu only,mu,0.5423889551101543,5.086541315636714
+1974-01..2024-12 (extension) | mu_rf [main] | mu only,R2 (avg),0.017091296195279125,
+1974-01..2024-12 (extension) | mu_rf [main] | mu only,N stocks (avg),1987.7581699346406,
+1974-01..2024-12 (extension) | mu_rf [main] | mu only,N months,612.0,
+1974-01..2024-12 (extension) | mu_rf [main] | mu + 5 betas,const,0.005324721282726974,3.5351332912992746
+1974-01..2024-12 (extension) | mu_rf [main] | mu + 5 betas,mu,0.5039877955898868,6.160724952715747
+1974-01..2024-12 (extension) | mu_rf [main] | mu + 5 betas,R2 (avg),0.09752858755434564,
+1974-01..2024-12 (extension) | mu_rf [main] | mu + 5 betas,N stocks (avg),1897.6846405228757,
+1974-01..2024-12 (extension) | mu_rf [main] | mu + 5 betas,N months,612.0,
+1974-01..2024-12 (extension) | mu_rf [main] | mu + 50 betas,const,0.005465851476584006,3.820744638665121
+1974-01..2024-12 (extension) | mu_rf [main] | mu + 50 betas,mu,0.5001242629585582,7.171911759154312
+1974-01..2024-12 (extension) | mu_rf [main] | mu + 50 betas,R2 (avg),0.1665921680702359,
+1974-01..2024-12 (extension) | mu_rf [main] | mu + 50 betas,N stocks (avg),1897.6846405228757,
+1974-01..2024-12 (extension) | mu_rf [main] | mu + 50 betas,N months,612.0,
+2022-01..2024-12 (post-paper) | mu_rf [main] | mu only,const,-0.0003818541054952746,-0.05478384610964364
+2022-01..2024-12 (post-paper) | mu_rf [main] | mu only,mu,0.2923204656604161,2.1796444602249387
+2022-01..2024-12 (post-paper) | mu_rf [main] | mu only,R2 (avg),0.025187579033076935,
+2022-01..2024-12 (post-paper) | mu_rf [main] | mu only,N stocks (avg),2094.25,
+2022-01..2024-12 (post-paper) | mu_rf [main] | mu only,N months,36.0,
+2022-01..2024-12 (post-paper) | mu_rf [main] | mu + 5 betas,const,-0.008098550270788174,-1.4655215076944739
+2022-01..2024-12 (post-paper) | mu_rf [main] | mu + 5 betas,mu,0.1349112410978185,2.0264735195555077
+2022-01..2024-12 (post-paper) | mu_rf [main] | mu + 5 betas,R2 (avg),0.12289835484441859,
+2022-01..2024-12 (post-paper) | mu_rf [main] | mu + 5 betas,N stocks (avg),2033.5833333333333,
+2022-01..2024-12 (post-paper) | mu_rf [main] | mu + 5 betas,N months,36.0,
+2022-01..2024-12 (post-paper) | mu_rf [main] | mu + 50 betas,const,-0.004537061019096033,-1.6112480151431499
+2022-01..2024-12 (post-paper) | mu_rf [main] | mu + 50 betas,mu,0.12458212547704217,1.5407679486161332
+2022-01..2024-12 (post-paper) | mu_rf [main] | mu + 50 betas,R2 (avg),0.22709347031228855,
+2022-01..2024-12 (post-paper) | mu_rf [main] | mu + 50 betas,N stocks (avg),2033.5833333333333,
+2022-01..2024-12 (post-paper) | mu_rf [main] | mu + 50 betas,N months,36.0,
