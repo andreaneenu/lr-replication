@@ -24,10 +24,13 @@ whether the first share is far larger than the second.
 
 Over the real CRSP daily file (47.9 m stock-days, 15,102 trading days, 1965-2024) and 722,933
 Compustat announcement dates, the ±1-day window marks 2.8% of all stock-days, and 3.3% of the
-stock-days we actually hold in 1974-2021. Coverage grows with Compustat's: 1.3% of stock-days in the
-1970s, 2.9% in the 1990s, 4.2% in the 2020s, against the 4.8% (3 of 63) a fully covered quarter
-would give. The shortfall is a data limitation, not a modelling choice, and it biases the test
-**against** finding concentration: days we cannot flag are counted as ordinary days.
+stock-days we actually hold in 1974-2021, against the 4.8% (3 of 63) a fully covered quarter would
+give. Two things cause the shortfall. The larger one is the gvkey→permno link: without CRSP-Compustat
+Merged access, Member 2 matched announcements by 8-digit CUSIP, which links 53% of all Compustat
+announcements (deviation #9). The smaller one is Compustat's own coverage, which thickens over time:
+1.3% of stock-days flagged in the 1970s, 2.9% in the 1990s, 4.2% in the 2020s. Both are data
+limitations rather than modelling choices, and both bias the test **against** finding concentration,
+because a day we cannot flag is counted as an ordinary day.
 
 ## Result
 
@@ -51,8 +54,9 @@ exactly when earnings news does, which fits the mispricing-corrected-by-informat
 than a steadily accruing risk premium. Two honest qualifications. First, 2.8× is real but well below
 the roughly six-fold concentration Engelberg, McLean and Pontiff (2018) report for published
 anomalies, so most of the return — 91% of it — still arrives on ordinary days, and this test does
-not show that the whole strategy is mispricing. Second, incomplete `rdq` coverage means the true
-multiple is, if anything, higher than 2.8×, so our estimate is conservative.
+not show that the whole strategy is mispricing. Second, the incomplete announcement
+coverage above means the true multiple is, if anything, higher than 2.8×, so 2.8× should be read as
+a lower bound rather than a point estimate.
 
 ## Extension: the post-publication period
 

@@ -14,6 +14,12 @@ Update at the end of every work session (newest entry on top). Only Member 4 edi
 - **Next:** My 1-2 slides (Table 2: factors are not priced; cash-flow news: 2.8x concentration).
 - **Blocked on:** nothing.
 - **Files delivered to the shared folder:** `factor_portfolios.parquet`, 708 rows, 1966-01..2024-12.
+- **Notes:** Rebased onto the team main; my DEVIATIONS rows renumbered to 10-12 because Members 2
+  and 7 had taken 8 and 9. Section 08c now attributes the thin announcement coverage mainly to the
+  CUSIP link in Member 2's deviation #9 (53% of announcements link), not just to Compustat's own
+  coverage. My run used Member 3's 1965-2025 `betas_svd`; Member 3 records that it equals the
+  1965-2024 rerun exactly on the overlap, and my formation months stop at 2024-11 anyway because
+  that is the last month with a t+1 return, so Table 2 and Table 8 are unaffected.
 - **Decisions / deviations:** `cashflow_news.csv` reports the paper window first, then the extension
   and post-paper windows, to match `table2.csv` and `table8.csv`. The share-of-return column is not
   meaningful in the post-paper panel because the announcement-day mean is negative; noted in 08c.
