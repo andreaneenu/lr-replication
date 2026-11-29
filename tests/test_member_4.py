@@ -5,7 +5,7 @@ import pandas as pd
 from lrrep.contracts import validate
 from lrrep.io import load
 from lrrep.portfolios.factor_exposure import build_factor_portfolios
-from lrrep.tests_ap.cashflow_news import announcement_flags, split_returns
+from lrrep.tests_ap.cashflow_news import announcement_flags, split_returns, split_returns_streamed
 from lrrep.tests_ap.fama_macbeth import monthly_slopes, table8
 from lrrep.timing import assert_no_lookahead
 from tests.conftest import todo
@@ -28,6 +28,19 @@ def test_factor_portfolio_has_unit_exposure_and_realizes_next_month(fake):
         assert fp["month"].is_monotonic_increasing and fp["month"].is_unique
 
 
+def test_factor_portfolios_empty_when_no_next_month_return(fake):
+    """Real betas_svd runs a year ahead of crsp_monthly: those formation months must yield no rows,
+    not a KeyError, so run() can build in blocks."""
+    with todo():
+        b, m = load("betas_svd", fake=True), load("crsp_monthly", fake=True)
+        shift = (m["month"].max().to_period("M") - b["month"].min().to_period("M")).n + 1
+        future = b.copy()                     # every formation month now sits past the last return
+        future["month"] = future["month"] + pd.offsets.MonthEnd(shift)
+        assert future["month"].min() > m["month"].max()
+        fp = build_factor_portfolios(future, m, k=5)
+        assert fp.empty and list(fp.columns) == ["month"] + [f"fexp_{j}" for j in range(1, 6)]
+
+
 def test_fama_macbeth_on_fake(fake):
     with todo():
         mu, b, m = load("mu_hat", fake=True), load("betas_svd", fake=True), load("crsp_monthly", fake=True)
@@ -36,7 +49,7 @@ def test_fama_macbeth_on_fake(fake):
         assert {"const", "mu", "r2", "n"} <= set(s0.columns) and "beta_5" in s5.columns
         assert s5["r2"].mean() >= s0["r2"].mean() - 1e-12  # adding regressors cannot lower in-sample R2
         assert s0["mu"].mean() > 0  # fake forecasts contain true signal
-        t = table8({"mu only": s0, "mu + 5 betas": s5})
+        t = table8({"mu only": s0, "mu + 5 betas": s5}, save=False)
         assert ("mu only", "mu") in t.index
 
 
@@ -78,6 +91,15 @@ def test_split_returns_adds_up_to_total(fake):
         s = split_returns(w, daily, flags)
         assert {"ret_ann_bn", "ret_other_bn", "ret_ann_ls", "ret_other_ls", "share_days_ann"} <= set(s.columns)
         assert s.notna().all().all()
+
+
+def test_streamed_split_matches_one_shot(fake):
+    """run() reads the ~48 m-row real crsp_daily in blocks; blocks must give the same table."""
+    with todo():
+        daily, ed, w = load("crsp_daily", fake=True), load("earnings_dates", fake=True), load("portfolio_weights", fake=True)
+        one = split_returns(w, daily, announcement_flags(daily, ed, (-1, 1)))
+        streamed = split_returns_streamed(w, ed, (-1, 1), fake=True, batch_size=50_000)
+        pd.testing.assert_frame_equal(one, streamed, atol=1e-12)
 
 
 def test_factor_portfolios_no_lookahead(fake):
