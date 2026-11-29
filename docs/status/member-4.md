@@ -2,6 +2,22 @@
 
 Update at the end of every work session (newest entry on top). Only Member 4 edits this file.
 
+## 2026-11-29 (later)
+
+- **Done:** Member 6 delivered `portfolio_weights`, so the cash-flow news test is finished.
+  `cashflow_news.csv` written with the same three windows as Tables 2 and 8. Headline (1974-2021):
+  the hedged portfolio earns 9.3% of its return on the 3.3% of trading days that are earnings
+  announcement days -- 2.8x an even spread, announcement-day mean 0.069%/month at NW t = 5.15. The
+  unhedged portfolio is a touch less concentrated at 2.6x. Over 2022-2024 the announcement-day
+  return turns negative (-0.17%/month, t = -2.10). Report section 08c written up. Total hedged
+  return of 0.74%/month over the paper window is a reasonable match to the paper's 0.93%.
+- **Next:** My 1-2 slides (Table 2: factors are not priced; cash-flow news: 2.8x concentration).
+- **Blocked on:** nothing.
+- **Files delivered to the shared folder:** `factor_portfolios.parquet`, 708 rows, 1966-01..2024-12.
+- **Decisions / deviations:** `cashflow_news.csv` reports the paper window first, then the extension
+  and post-paper windows, to match `table2.csv` and `table8.csv`. The share-of-return column is not
+  meaningful in the post-paper panel because the announcement-day mean is negative; noted in 08c.
+
 ## 2026-11-29
 
 - **Done:** Real-data run of both my stages. `factor_portfolios` built for 1966-01..2024-12 (708

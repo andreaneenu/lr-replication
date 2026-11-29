@@ -24,6 +24,7 @@ import pandas as pd
 import pyarrow.parquet as pq
 
 from lrrep.io import load, path_for, save_table
+from lrrep.portfolios.factor_exposure import sample_windows
 from lrrep.stats import nw_mean_test
 
 
@@ -161,4 +162,11 @@ def run(fake: bool = False) -> None:
     ed, w = load("earnings_dates", fake), load("portfolio_weights", fake)
     window = tuple(CFG["extension"]["announcement_window"])
     split = split_returns_streamed(w, ed, window, fake)
-    save_table(summarize_split(split), "cashflow_news")
+    panels = {}
+    for label, start, end in sample_windows():
+        idx = pd.DatetimeIndex(split.index)
+        sub = split[(idx >= pd.Timestamp(start)) & (idx <= pd.Timestamp(end) + pd.offsets.MonthEnd(0))]
+        if len(sub):
+            panels[label] = summarize_split(sub)
+    out = pd.concat(panels, names=["window", "portfolio"]) if panels else summarize_split(split)
+    save_table(out, "cashflow_news")

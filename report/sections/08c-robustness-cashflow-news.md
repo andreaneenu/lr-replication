@@ -20,17 +20,44 @@ report both with Newey-West (12 lag) t-statistics, together with the share of th
 earned on announcement days and the share of trading days that are announcement days. The test is
 whether the first share is far larger than the second.
 
-## Announcement-day coverage (done)
+## Announcement-day coverage
 
 Over the real CRSP daily file (47.9 m stock-days, 15,102 trading days, 1965-2024) and 722,933
-Compustat announcement dates, the ±1-day window marks **2.8%** of all stock-days. Coverage grows
-steadily with Compustat's: 1.3% in the 1970s, 2.9% in the 1990s, 3.5% in the 2000s, 4.2% in the
-2020s, against the 4.8% (3 of 63) a fully covered quarter would give. The shortfall is a data
-limitation, not a modelling choice, and it biases the test **against** finding concentration: days
-we cannot flag as announcement days are counted as ordinary days. The figure the table reports is
-computed over the stocks actually held, not over all of CRSP, so it will sit above 2.8%.
+Compustat announcement dates, the ±1-day window marks 2.8% of all stock-days, and 3.3% of the
+stock-days we actually hold in 1974-2021. Coverage grows with Compustat's: 1.3% of stock-days in the
+1970s, 2.9% in the 1990s, 4.2% in the 2020s, against the 4.8% (3 of 63) a fully covered quarter
+would give. The shortfall is a data limitation, not a modelling choice, and it biases the test
+**against** finding concentration: days we cannot flag are counted as ordinary days.
 
 ## Result
 
-_Blocked: needs `portfolio_weights.parquet` from Member 6. Everything else in the stage runs on real
-data; `cashflow_news.csv` and this section's numbers follow within the hour that file lands._
+1974-01 to 2021-12, monthly returns in percent, Newey-West (12 lag) t-statistics:
+
+| | Hedged (beta-neutral) | Unhedged long-short |
+| --- | --- | --- |
+| Announcement days | 0.069 (t = 5.15) | 0.077 (t = 4.78) |
+| Other days | 0.672 (t = 6.86) | 0.828 (t = 4.19) |
+| Total | 0.741 (t = 7.44) | 0.904 (t = 4.44) |
+| Share of the return on announcement days | **9.3%** | 8.5% |
+| Share of trading days that are announcement days | 3.3% | 3.3% |
+
+The hedged portfolio earns 9.3% of its return on 3.3% of trading days — **2.8 times** what an even
+spread would give, and the announcement-day piece is strongly significant on its own (t = 5.15).
+The unhedged portfolio is slightly less concentrated (2.6×), which is what one would expect if the
+hedging strips out factor exposure and leaves relatively more of the stock-specific mispricing.
+
+We read this as evidence on the cash-flow news side: a disproportionate share of the return arrives
+exactly when earnings news does, which fits the mispricing-corrected-by-information story rather
+than a steadily accruing risk premium. Two honest qualifications. First, 2.8× is real but well below
+the roughly six-fold concentration Engelberg, McLean and Pontiff (2018) report for published
+anomalies, so most of the return — 91% of it — still arrives on ordinary days, and this test does
+not show that the whole strategy is mispricing. Second, incomplete `rdq` coverage means the true
+multiple is, if anything, higher than 2.8×, so our estimate is conservative.
+
+## Extension: the post-publication period
+
+Over 2022-01 to 2024-12 the sign flips: the hedged portfolio *loses* 0.17% a month on announcement
+days (t = -2.10) while still earning 0.47% a month on the rest. The ratio of shares is not
+meaningful once the numerator is negative, so we do not report it. With 36 months this is thin
+evidence, but it points the same way as the rest of our extension: whatever was being corrected at
+earnings dates before 2022 is no longer being corrected in our favour.
