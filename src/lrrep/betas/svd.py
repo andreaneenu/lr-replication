@@ -201,7 +201,10 @@ def figure1(eigen: pd.DataFrame) -> None:
 def _weekly(daily: pd.DataFrame) -> pd.DataFrame:
     """Compound daily ret and rf within Wednesday-to-Wednesday weeks; weekly exret = ret - rf.
     `date` becomes the last trading day of the week present in `daily`."""
-    d = daily.assign(g_ret=np.log1p(daily["ret"]), g_rf=np.log1p(daily["rf"]),
+    ret = daily["ret"].to_numpy(dtype=float, na_value=np.nan)
+    with np.errstate(divide="ignore"):                   # ret = -1 gives log1p = -inf, i.e. a -100% week
+        g_ret = np.log1p(ret)
+    d = daily.assign(g_ret=g_ret, g_rf=np.log1p(daily["rf"]),
                      week=daily["date"].dt.to_period("W-WED"))
     w = d.groupby(["permno", "week"]).agg(g_ret=("g_ret", "sum"), g_rf=("g_rf", "sum"),
                                           n=("ret", "count"), date=("date", "max")).reset_index()
