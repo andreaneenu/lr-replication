@@ -15,7 +15,15 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
+from lrrep.config import CFG
 from lrrep.io import load, save_table
+from lrrep.portfolios.factor_exposure import (
+    _beta_slice,
+    _month_blocks,
+    beta_months,
+    load_betas,
+    sample_windows,
+)
 from lrrep.stats import nw_mean_test
 
 
@@ -28,9 +36,11 @@ def _panel(mu_hat, betas_svd, crsp_monthly, mu_col: str, k: int) -> pd.DataFrame
     d = (mu_hat[["permno", "month", mu_col]]
          .merge(cur, on=["permno", "month"])
          .merge(nxt, on=["permno", "month"]))
+    # filter before the wide beta merge: same rows, but avoids copying a 50-column panel twice
+    d = d[d["in_universe"].astype(bool)].dropna(subset=[mu_col, "exret_next"])
     if k > 0:
-        d = d.merge(betas_svd[["permno", "month", *bcols]], on=["permno", "month"])
-    return d[d["in_universe"].astype(bool)].dropna(subset=[mu_col, "exret_next", *bcols])
+        d = d.merge(_beta_slice(betas_svd, bcols), on=["permno", "month"]).dropna(subset=bcols)
+    return d
 
 
 def monthly_slopes(mu_hat, betas_svd, crsp_monthly, mu_col: str, k: int) -> pd.DataFrame:
@@ -57,8 +67,10 @@ def monthly_slopes(mu_hat, betas_svd, crsp_monthly, mu_col: str, k: int) -> pd.D
     return res
 
 
-def table8(slopes_by_spec: dict[str, pd.DataFrame]) -> pd.DataFrame:
+def table8(slopes_by_spec: dict[str, pd.DataFrame], save: bool = True) -> pd.DataFrame:
     """Average slopes and NW t-stats per specification; save_table(..., 'table8').
+
+    save=False is for tests, so they do not overwrite the committed real-data table.
 
     One row per (spec, term): the constant and the mu_hat slope (slopes on the individual betas are
     not reported, as in the paper), plus the average R-squared and average number of stocks.
@@ -72,19 +84,60 @@ def table8(slopes_by_spec: dict[str, pd.DataFrame]) -> pd.DataFrame:
         rows.append({"spec": spec, "term": "N stocks (avg)", "Mean": s["n"].mean(), "NW t-stat": np.nan})
         rows.append({"spec": spec, "term": "N months", "Mean": float(len(s)), "NW t-stat": np.nan})
     out = pd.DataFrame(rows).set_index(["spec", "term"])
-    save_table(out, "table8")
+    if save:
+        save_table(out, "table8")
     return out
 
 
-def run(fake: bool = False, mu_col: str = "mu_ols") -> None:
-    """Main model = mu_ols by default (say which model in the report); pass mu_col='mu_rf' when ready."""
-    from lrrep.config import CFG
+def _controls_label(k: int) -> str:
+    return "mu only" if k == 0 else f"mu + {k} betas"
 
-    mu, b, m = load("mu_hat", fake), load("betas_svd", fake), load("crsp_monthly", fake)
+
+def _in_window(slopes: pd.DataFrame, start: str, end: str) -> pd.DataFrame:
+    """Keep formation months whose REALIZED return month t+1 falls inside [start, end]."""
+    realized = pd.DatetimeIndex(slopes.index) + pd.offsets.MonthEnd(1)
+    lo = pd.Timestamp(start) + pd.offsets.MonthEnd(0)
+    hi = pd.Timestamp(end) + pd.offsets.MonthEnd(0)
+    return slopes[(realized >= lo) & (realized <= hi)]
+
+
+def run(fake: bool = False, mu_col: str | None = None, block_months: int = 120) -> None:
+    """Table 8. Main model is mu_rf (the paper's random forest) when it is populated, else mu_ols.
+
+    The paper window gets all three forecast models; the extension windows get the main model only.
+    """
     k_main = CFG["hedge"]["k_main"]
-    specs = {
-        f"{mu_col}: mu only": 0,
-        f"{mu_col}: mu + 5 betas": 5,
-        f"{mu_col}: mu + {k_main} betas": k_main,
-    }
-    table8({name: monthly_slopes(mu, b, m, mu_col, k) for name, k in specs.items()})
+    mu = load("mu_hat", fake)
+    crsp = load("crsp_monthly", fake, columns=["permno", "month", "exret", "in_universe"])
+    main = mu_col or ("mu_rf" if mu["mu_rf"].notna().any() else "mu_ols")
+    others = [c for c in ("mu_rf", "mu_lasso", "mu_ols") if c != main and mu[c].notna().any()]
+    models = [main] + others
+    ks = [0, 5, k_main]
+
+    # Each month's cross-sectional regression stands alone, so run the panel in blocks of formation
+    # months: the real betas_svd is ~1 GB and does not fit alongside the merged panel.
+    months = sorted(set(beta_months(fake)) | set(pd.DatetimeIndex(mu["month"].unique())))
+    blocks = _month_blocks(months, block_months)
+    parts: dict[tuple[str, int], list[pd.DataFrame]] = {(m, k): [] for m in models for k in ks}
+    for i, block in enumerate(blocks, 1):
+        mo = pd.DatetimeIndex(block)
+        mu_b = mu[mu["month"].isin(mo)]
+        crsp_b = crsp[crsp["month"].isin(mo.union(mo + pd.offsets.MonthEnd(1)))]
+        betas = load_betas(k_main, fake, months=block)
+        for m in models:
+            for k in ks:
+                slope = monthly_slopes(mu_b, betas, crsp_b, m, k)
+                if len(slope):
+                    parts[(m, k)].append(slope)
+        print(f"  table8 block {i}/{len(blocks)}: {len(block)} months", flush=True)
+        del betas, mu_b, crsp_b
+    slopes = {key: (pd.concat(v).sort_index() if v else pd.DataFrame()) for key, v in parts.items()}
+    specs = {}
+    for label, start, end in sample_windows():
+        for m in models if label.endswith("(paper)") else [main]:
+            for k in ks:
+                w = _in_window(slopes[(m, k)], start, end)
+                if len(w):
+                    tag = f"{m}{' [main]' if m == main else ''}"
+                    specs[f"{label} | {tag} | {_controls_label(k)}"] = w
+    table8(specs)

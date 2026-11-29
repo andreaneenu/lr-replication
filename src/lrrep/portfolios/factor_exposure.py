@@ -17,11 +17,20 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
+import pyarrow.parquet as pq
 
-from lrrep.io import figure_path, load, save, save_table
+from lrrep.config import CFG
+from lrrep.io import figure_path, load, path_for, save, save_table
 from lrrep.portfolios.solver import factor_exposure_portfolio
-from lrrep.stats import stack_panels, summarize, summarize_events
+from lrrep.stats import stack_panels, subperiod, summarize, summarize_events
+
+
+def _beta_slice(betas_svd: pd.DataFrame, bcols: list[str]) -> pd.DataFrame:
+    """betas_svd[["permno", "month", *bcols]] without copying ~0.5 GB when it is already that slice."""
+    want = ["permno", "month", *bcols]
+    return betas_svd if list(betas_svd.columns) == want else betas_svd[want]
 
 
 def _next_month_panel(crsp_monthly: pd.DataFrame) -> pd.DataFrame:
@@ -39,8 +48,11 @@ def build_factor_portfolios(betas_svd: pd.DataFrame, crsp_monthly: pd.DataFrame,
     missing = [c for c in bcols if c not in betas_svd.columns]
     if missing:
         raise ValueError(f"betas_svd has no {missing[0]}: need at least K={k} betas")
-    d = betas_svd[["permno", "month", *bcols]].merge(_next_month_panel(crsp_monthly), on=["permno", "month"])
-    d = d[d["in_universe"].astype(bool)].dropna(subset=[*bcols, "exret_next"])
+    # filter the narrow panel first: merging 50-100 beta columns and then copying the wide frame
+    # twice needs several GB on the real data (same rows either way).
+    panel = _next_month_panel(crsp_monthly)
+    panel = panel[panel["in_universe"].astype(bool)].dropna(subset=["exret_next"])
+    d = _beta_slice(betas_svd, bcols).merge(panel, on=["permno", "month"]).dropna(subset=bcols)
 
     rows = []
     for t, g in d.groupby("month", sort=True):
@@ -52,6 +64,9 @@ def build_factor_portfolios(betas_svd: pd.DataFrame, crsp_monthly: pd.DataFrame,
         for j in range(k):
             row[f"fexp_{j + 1}"] = float(factor_exposure_portfolio(B, j) @ r)
         rows.append(row)
+    if not rows:   # e.g. a block of formation months with no t+1 return yet (betas run ahead of CRSP)
+        return pd.DataFrame({"month": pd.Series(dtype="datetime64[ns]"),
+                             **{f"fexp_{j + 1}": pd.Series(dtype=float) for j in range(k)}})
     return pd.DataFrame(rows).sort_values("month").reset_index(drop=True)
 
 
@@ -59,10 +74,29 @@ def _fexp_cols(fp: pd.DataFrame, n: int = 10) -> list[str]:
     return [f"fexp_{j}" for j in range(1, n + 1) if f"fexp_{j}" in fp.columns]
 
 
+def sample_windows() -> list[tuple[str, str, str]]:
+    """(label, start, end) for the paper's replication window and the extension windows."""
+    s, pe, e = CFG["sample"]["start"], CFG["sample"]["paper_end"], CFG["sample"]["end"]
+    post = (pd.Timestamp(pe) + pd.offsets.MonthBegin(1)).strftime("%Y-%m")
+    out = [(f"{s}..{pe} (paper)", s, pe)]
+    if pd.Timestamp(e) > pd.Timestamp(pe):
+        out += [(f"{s}..{e} (extension)", s, e), (f"{post}..{e} (post-paper)", post, e)]
+    return out
+
+
 def table2(fp: pd.DataFrame) -> pd.DataFrame:
     """Mean (% per month), Std. dev, annualized Sharpe for fexp_1..fexp_10 (use lrrep.stats.summarize).
-    Save with lrrep.io.save_table(df, 'table2')."""
-    out = summarize(fp, _fexp_cols(fp, 10))
+
+    Panel 1 is the paper's window (sample.start..sample.paper_end); the extension windows follow.
+    Save with lrrep.io.save_table(df, 'table2').
+    """
+    cols = _fexp_cols(fp, 10)
+    panels = {}
+    for label, start, end in sample_windows():
+        w = subperiod(fp, start, end)
+        if len(w):
+            panels[label] = summarize(w, cols)
+    out = stack_panels(panels) if panels else summarize(fp, cols)
     save_table(out, "table2")
     return out
 
@@ -76,7 +110,8 @@ def table2_events(fp: pd.DataFrame) -> pd.DataFrame:
 
 def figure4(fp: pd.DataFrame, fake: bool = False) -> None:
     """Cumulative returns of fexp_1..fexp_5 vs the market. Save to figure_path('figure4')."""
-    d = fp.sort_values("month").set_index("month")
+    d = subperiod(fp, CFG["sample"]["start"], CFG["sample"]["end"])
+    d = (d if len(d) else fp).sort_values("month").set_index("month")
     mkt = load("market", fake).set_index("month")["mkt_exret"]
     fig, ax = plt.subplots(figsize=(8, 4.5))
     for c in _fexp_cols(fp, 5):
@@ -95,10 +130,69 @@ def figure4(fp: pd.DataFrame, fake: bool = False) -> None:
     plt.close(fig)
 
 
-def run(fake: bool = False) -> None:
-    from lrrep.config import CFG
+def beta_months(fake: bool = False) -> list[pd.Timestamp]:
+    """Formation months present in betas_svd (reads the month column only)."""
+    col = pq.read_table(path_for("betas_svd", fake), columns=["month"]).column("month")
+    return sorted(pd.DatetimeIndex(pd.Series(col.to_pandas()).unique()))
 
-    fp = build_factor_portfolios(load("betas_svd", fake), load("crsp_monthly", fake), CFG["hedge"]["k_main"])
+
+def load_betas(k: int, fake: bool = False, months: list[pd.Timestamp] | None = None,
+               batch_size: int = 200_000) -> pd.DataFrame:
+    """betas_svd with only permno, month and beta_1..beta_k, optionally only `months`.
+
+    The real file is ~1 GB of uncompressed float64 in two row groups; pd.read_parquet needs several
+    GB of transient copies for it, so read it in batches. Pass `months` in blocks (see `run`) to keep
+    the peak near one block; `months=None` reads the whole file and is meant for fake data and tests.
+    Values and row order are exactly the file's (sorted by month, then permno).
+    """
+    cols = [f"beta_{j}" for j in range(1, k + 1)]
+    want = set(months) if months is not None else None
+    pf = pq.ParquetFile(path_for("betas_svd", fake))
+    permno, month, blocks = [], [], []
+    for batch in pf.iter_batches(batch_size=batch_size, columns=["permno", "month", *cols], use_threads=False):
+        mo = batch.column("month").to_numpy(zero_copy_only=False).astype("datetime64[ns]")
+        keep = np.isin(mo, np.array(sorted(want), dtype="datetime64[ns]")) if want is not None else None
+        if keep is not None:
+            if not keep.any():
+                continue
+            mo = mo[keep]
+        permno.append(batch.column("permno").to_numpy(zero_copy_only=False)[keep] if keep is not None
+                      else batch.column("permno").to_numpy(zero_copy_only=False))
+        month.append(mo)
+        b = np.empty((k, len(mo)), dtype=np.float64)        # (k, n) so the transpose needs no copy
+        for j, c in enumerate(cols):
+            v = batch.column(c).to_numpy(zero_copy_only=False)
+            b[j] = v[keep] if keep is not None else v
+        blocks.append(b)
+    if not blocks:
+        return pd.DataFrame({"permno": np.empty(0, "int64"), "month": np.empty(0, "datetime64[ns]"),
+                             **{c: np.empty(0) for c in cols}})
+    out = pd.DataFrame(np.concatenate(blocks, axis=1).T, columns=cols, copy=False)
+    out.insert(0, "month", np.concatenate(month))
+    out.insert(0, "permno", np.concatenate(permno))
+    return out
+
+
+def _month_blocks(months: list[pd.Timestamp], size: int) -> list[list[pd.Timestamp]]:
+    return [months[i:i + size] for i in range(0, len(months), size)]
+
+
+def run(fake: bool = False, block_months: int = 120) -> None:
+    """Build factor_portfolios in blocks of formation months, then Table 2, table2_events, Figure 4.
+
+    Each month's portfolios depend only on that month, so blocking changes nothing in the output; it
+    keeps peak memory near one block instead of the whole ~1 GB beta panel.
+    """
+    k = CFG["hedge"]["k_main"]
+    crsp = load("crsp_monthly", fake, columns=["permno", "month", "exret", "in_universe"])
+    blocks = _month_blocks(beta_months(fake), block_months)
+    parts = []
+    for i, block in enumerate(blocks, 1):
+        part = build_factor_portfolios(load_betas(k, fake, months=block), crsp, k)
+        print(f"  factor_portfolios block {i}/{len(blocks)}: {len(part)} months", flush=True)
+        if len(part):
+            parts.append(part)
+    fp = pd.concat(parts, ignore_index=True).sort_values("month").reset_index(drop=True)
     save(fp, "factor_portfolios", fake)
     table2(fp)
     table2_events(fp)
