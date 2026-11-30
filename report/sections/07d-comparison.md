@@ -49,8 +49,18 @@ Figure 1 used a broader universe than its caption states (Section 7.1).
 
 ## 7.4.3 Alphas: Tables 10–11
 
-TODO when `table10.csv` exists: hedged and unhedged alphas, t-statistics and the momentum loading,
-ours against the paper (Section 8b).
+| Alpha, % per month (NW t) | Unhedged, paper | ours | Hedged, paper | ours |
+| --- | --- | --- | --- | --- |
+| CAPM | 1.24 (7.25) | 1.10 (5.42) | 0.92 (14.09) | 0.82 (7.63) |
+| FF5 + momentum | 0.57 (3.51) | 0.86 (4.91) | 0.82 (13.04) | 0.77 (6.98) |
+| q5 | 0.38 (1.72) | 0.76 (3.39) | 0.72 (10.18) | 0.71 (6.30) |
+| Stambaugh-Yuan | 0.33 (1.54) | 0.71 (3.24) | 0.84 (12.36) | 0.83 (7.06) |
+| UMD loading (FF5 + momentum) | 0.58 (7.12) | 0.60 (7.37) | 0.07 (3.53) | 0.10 (3.71) |
+
+The hedged alphas replicate closely (within about 0.1% a month under every model), as does the
+momentum loading. Our t-statistics are lower because we use Newey-West errors; with OLS errors they are
+within about one of the paper's (DEVIATIONS row 17). Our unhedged alphas survive q5 and Stambaugh-Yuan
+where the paper's do not. Details in Section 8b.
 
 ## 7.4.4 Relation to the literature
 
