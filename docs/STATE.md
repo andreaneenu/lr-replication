@@ -10,10 +10,21 @@ what is left to do, this file wins; tell Member 1 so it gets fixed.
 - **12-minute presentation: 12/1 or 12/3.** The professor wants real results.
 - **Report: 12/15, noon.**
 
-## One-line status
+## How much is done
 
-The replication and all three extension parts have real numbers, and every pull request is merged.
-What is left is one stage run, the slide deck, and writing.
+**About 75% overall.** The analysis is essentially finished; the write-up and the deck have barely
+started.
+
+| | done | left |
+| --- | --- | --- |
+| Pull requests merged | 14 of 14 | none open but this one |
+| Pipeline stages implemented | 13 of 14 | 1, and it is the optional one |
+| Result tables and figures from real data | **18 of 21** | 3, all Member 7's, one stage run |
+| Report sections drafted | 5 of 16 | 11, of which 5 are Member 1's |
+| Slides with real content | 2 of 11 | 9 |
+
+Analysis and code: ~95% done. Write-up and slides: ~20% done. Nothing in the project is blocked on
+anyone now, and nothing needs rerunning.
 
 ## Headline numbers (real data, 1974-2021 unless stated)
 
@@ -40,27 +51,82 @@ What is left is one stage run, the slide deck, and writing.
 | Report sections 05, 07b, 07c, 08a, 08d | 2, 6, 3 | Still 3-line stubs on main. |
 | Slide content | everyone | Every slide in `slides/deck.md` is a TODO. |
 
-## Who owes what next
+## What each of us owes next
 
-| # | Name | Next |
-| --- | --- | --- |
-| 1 | Andrea Neenu Jose | Full real run; report sections 2 and 3; assembly |
-| 2 | Elisabetta Melacini | **Commit report section 05** (written but only on her machine); mark DEVIATIONS row 7 done |
-| 3 | Eshrit Saroop Tiwary | Betas paragraph for section 06; weekly half of 08d (with Member 6); Figure 1 slide |
-| 4 | Naveen Kumar Singh | **Done.** Slides only (Table 2; cash-flow news) |
-| 5 | Sri Rama Siddhartha Palavajjhala | Diagnose `mu_lasso` (below); look-ahead test on `chars_clean`; slide 3 text |
-| 6 | Snehal Sinha | **Re-add `docs/status/member-6.md`, it is empty**; report sections 07b, 07c, 08a, 08d |
-| 7 | Sriya Nelluri | **You are NOT blocked** — see below. Run `alphas` + `comparison`; lead the deck |
+Numbers in brackets are member numbers. If your own status file disagrees with this, this file is
+newer.
 
-## Member 7: you are unblocked
+### Member 7, Sriya Nelluri: you are NOT blocked, and you are the critical path
 
 `docs/status/member-7.md` still says you are waiting on `portfolios` from Member 6. That was true on
 11-23 and is not true now. Real `portfolios`, `portfolio_weights`, `table6.csv` and `eigen` are all
-on `main` and in the shared folder. Set `LRREP_DATA_DIR`, then:
+on `main` and in the shared folder. Set `LRREP_DATA_DIR` to your synced copy of the shared folder,
+then:
 
 ```bash
 python -m lrrep.pipeline --stage alphas --stage comparison
 ```
+
+Commit `table10.csv`, `table10_post.csv`, `comparison.csv` and `table10_alphas.png`. These are the
+last four missing results in the whole project, and the comparison table is the slide the professor
+will care about most.
+
+Then the deck, which you lead. Nine of the eleven slides in `slides/deck.md` are still TODO. Ask
+each owner for one figure or table, two bullets, and the one sentence they would say.
+
+### Member 6, Snehal Sinha
+
+1. `docs/status/member-6.md` is an **empty file**. The 11-24 entry was deleted in the PR #11 merge
+   and nothing replaced it. Please re-add it: files delivered with rows and date range, the Sharpe
+   gap note, and the LASSO finding. Your DEVIATIONS row survived and is now row 15.
+2. Four report sections are still 3-line stubs and they are the main ones: **07b** (main results),
+   **07c** (extension results), **08a** (subsamples) and **08d** (frequency, with Member 3). Your
+   post-publication and trading-cost numbers are the strongest part of our extension.
+3. Your slides: Table 6 and Figure 7 are the headline of the whole talk.
+
+### Member 5, Sri Rama Siddhartha Palavajjhala
+
+1. **`mu_lasso` is degenerate.** Member 6 found it is identical across every stock in 276 of 660
+   months: all of 1970, 1977 and 1985, and 2004-2024 except 2005. So `ls_lasso` and `bn_lasso_*`
+   mean nothing after 2004. Our headline uses `mu_rf`, so the main results are unaffected, but we
+   cannot show LASSO rows without a caveat. Worth checking whether the CV is picking an alpha that
+   zeroes every coefficient.
+2. **No look-ahead test on `chars_clean`.** It is a predictive file, and
+   `test_forecasts_ignore_the_future` truncates `crsp_monthly` only, so future *characteristics*
+   would not be caught. One test on the chars builder closes Member 1's timing review.
+3. Skip `importance.py` and `feature_importance.csv`. It is optional extension part 4 and we do not
+   have the runway.
+4. Slide 3 text (the pipeline flow chart is yours).
+
+### Member 2, Elisabetta Melacini
+
+1. **Report section 05 is not in the repo.** Your status says it is drafted, but
+   `report/sections/05-data.md` on `main` is still the 3-line stub, so the draft is only on your
+   machine. Please commit it on a branch and open a PR. It is the one section the course guideline
+   requires a table in (summary statistics).
+2. DEVIATIONS row 7 is marked "provisional" only because the 2025 universe mapping was open. We are
+   freezing the sample at 2024-12, so that question goes away and you can mark it done.
+3. Your slides: data and sample.
+
+### Member 3, Eshrit Saroop Tiwary
+
+1. Betas paragraph for report section 06.
+2. The weekly-betas half of section 08d, with Member 6.
+3. Your Figure 1 slide. Worth putting your finding on it: our factor 1 explains 22% of variance
+   against the paper's ~8%, and you traced it to the size filter, so the paper's Figure 1 looks like
+   a broader universe than its caption says. That is exactly the kind of "surprise" the guideline
+   asks us to report.
+
+### Member 4, Naveen Kumar Singh
+
+**Done.** Everything is merged and your results are final. Only your 1-2 slides are left: Table 2
+(factors are not priced) and the cash-flow news result (2.8x concentration). When you next open your
+status file, the DEVIATIONS numbers in it are stale; yours are now 12, 13 and 14.
+
+### Member 1, Andrea Neenu Jose
+
+Full real run; report sections 2 and 3; cover page; conclusion; code appendix; assembly to ~15 pages
+by 12/12.
 
 ## Decisions in force
 
