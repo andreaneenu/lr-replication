@@ -24,7 +24,7 @@ import pyarrow.parquet as pq
 from lrrep.config import CFG
 from lrrep.io import figure_path, load, path_for, save, save_table
 from lrrep.portfolios.solver import factor_exposure_portfolio
-from lrrep.stats import stack_panels, subperiod, summarize, summarize_events
+from lrrep.stats import nw_mean_test, stack_panels, subperiod, summarize, summarize_events
 
 
 def _beta_slice(betas_svd: pd.DataFrame, bcols: list[str]) -> pd.DataFrame:
@@ -84,6 +84,13 @@ def sample_windows() -> list[tuple[str, str, str]]:
     return out
 
 
+def _summary_with_tstats(w: pd.DataFrame, cols: list[str]) -> pd.DataFrame:
+    """summarize() plus a Newey-West t-statistic row, so the panel lines up with the paper's Table 2."""
+    out = summarize(w, cols)
+    out.loc["NW t-stat"] = {c: nw_mean_test(w[c])[1] for c in cols}
+    return out.reindex(["Mean", "NW t-stat", "Std. dev", "Sharpe ratio", "N months"])
+
+
 def table2(fp: pd.DataFrame) -> pd.DataFrame:
     """Mean (% per month), Std. dev, annualized Sharpe for fexp_1..fexp_10 (use lrrep.stats.summarize).
 
@@ -95,7 +102,7 @@ def table2(fp: pd.DataFrame) -> pd.DataFrame:
     for label, start, end in sample_windows():
         w = subperiod(fp, start, end)
         if len(w):
-            panels[label] = summarize(w, cols)
+            panels[label] = _summary_with_tstats(w, cols)
     out = stack_panels(panels) if panels else summarize(fp, cols)
     save_table(out, "table2")
     return out

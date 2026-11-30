@@ -2,6 +2,30 @@
 
 Update at the end of every work session (newest entry on top). Only Member 4 edits this file.
 
+## 2026-11-30
+
+- **Done:** Acted on the repo review. (1) Table 2 now reports a Newey-West t-statistic row, and 7.2
+  compares against the paper's Table 2 properly: the paper's factor-1 SHARPE is 0.05, not 0.08
+  (0.08 is its mean) -- our 7.2 had quoted the mean as a Sharpe. (2) Table 8 gained a "mu only,
+  50-beta sample" specification so the t-statistic comparison is on identical stocks: the beta specs
+  drop ~5% of stock-months (52,941 of 1,141,115), but holding the sample fixed the forecast-only
+  t-statistic is 4.90 vs 4.98, so the rise to 7.23 is the betas and not the sample. (3) Corrected
+  the post-paper Sharpe range in 7.2 to -1.08..+0.90 (stale prose from a run before the post-paper
+  window start was fixed). (4) Reworded 7.3: the post-paper intercept is negative but never
+  significant (t -0.05..-1.61). (5) Added a paragraph to 08c on why our hedged total is 0.741%/month
+  against Table 6's 0.795%: we sum daily excess returns so the announcement split is additive,
+  Table 6 compounds; correlation 0.989, 5.4 bp/month, and no stock-months are lost (every weighted
+  stock-month has daily data), so the 9.3% share is unaffected.
+- **Also found:** our Table 2 t-statistics are not all below one as the paper's are -- factor 2 at
+  +2.08 and factor 3 at -1.99 are marginally significant, in opposite directions. 7.2 now says so
+  rather than claiming every exposure portfolio is indistinguishable from zero.
+- **Next:** my 1-2 slides for Member 7's deck.
+- **Blocked on:** nothing.
+- **Files delivered to the shared folder:** `factor_portfolios.parquet` unchanged by this rerun
+  (asserted equal to the uploaded copy), so no re-upload needed.
+- **For Member 1:** `docs/PAPER_NOTES.md` (Section 2.3) and `docs/members/member-4.md` both quote
+  "Sharpe 0.08 for the first PC". That is the paper's mean; its Sharpe is 0.05. Not my files to edit.
+
 ## 2026-11-29 (later)
 
 - **Done:** Member 6 delivered `portfolio_weights`, so the cash-flow news test is finished.
