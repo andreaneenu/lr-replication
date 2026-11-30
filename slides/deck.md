@@ -1,5 +1,11 @@
 # Slide deck skeleton (owner: Member 7)
 
+**The live deck is a Claude Slides artifact owned by Member 7** (link in the team chat; it exports to
+PowerPoint and PDF). As of 2026-11-30 it has 12 slides: this outline plus a Figure 7 slide after
+slide 7. Every slide carries real numbers from `results/`, including the Table 10 alphas (slide 9) and
+the post-publication alphas (slide 10). Speaker notes on
+each slide name the presenter and the time. The outline below is the original plan.
+
 Target: 11 slides, 12 minutes, ~1 minute each. One style: white background, figures from
 `results/figures/` (real-data runs only), at most 2 bullets per slide, paper numbers next to ours.
 Each owner sends: one figure or table + 2 bullets + the one sentence they would say. Placeholders
