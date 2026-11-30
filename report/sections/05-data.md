@@ -40,9 +40,9 @@ The processed daily dataset contains no missing returns, risk-free rates, or exc
 
 ## 5.4 Summary Statistics
 
-Table 1 reports descriptive statistics by decade for the eligible investment universe. The table summarizes the number of eligible stocks per month, cross-sectional excess-return statistics, market capitalization, and total eligible stock-month observations.
+Table 5.1 reports descriptive statistics by decade for the eligible investment universe. The table summarizes the number of eligible stocks per month, cross-sectional excess-return statistics, market capitalization, and total eligible stock-month observations.
 
-**Table 1. Summary Statistics of the CRSP Investment Universe, 1965–2024**
+**Table 5.1. Summary Statistics of the CRSP Investment Universe, 1965–2024**
 
 | Decade | Avg. stocks/month | Min. stocks | Max. stocks | Mean excess return (%) | SD excess return (%) | Median market cap ($m) |
 |---|---:|---:|---:|---:|---:|---:|
@@ -54,7 +54,7 @@ Table 1 reports descriptive statistics by decade for the eligible investment uni
 | 2010s | 1,826 | 1,733 | 1,965 | 1.64 | 12.04 | 2,546.77 |
 | 2020–2024 | 2,095 | 1,853 | 2,354 | 1.57 | 17.80 | 3,287.86 |
 
-*Notes:* Returns are monthly decimal returns converted to percentages for presentation. Mean and standard deviation are calculated over eligible stock-month observations with available excess returns. Market capitalization is measured in millions of nominal U.S. dollars. The first and last decades contain five years each.
+*Notes:* Returns are monthly decimal returns converted to percentages for presentation. Mean and standard deviation are calculated over eligible stock-month observations with available excess returns. Market capitalization is measured in millions of nominal U.S. dollars. The first and last decades contain five years each. The table describes the full CRSP panel we built; no result in this report uses data before January 1974. Observations from 1965 to 1973 serve only as the warm-up required by the rolling beta windows and the forecasting models.
 
 The number of eligible securities increases substantially between the 1960s and 1990s, reaching an average of approximately 2,366 stocks per month during the 1990s. The universe subsequently contracts during the 2000s and 2010s before expanding again in the early 2020s.
 
@@ -62,7 +62,9 @@ Median market capitalization increases considerably over the sample, reflecting 
 
 The standard deviation of individual stock excess returns is particularly elevated during the 2000s and the 2020–2024 period. These statistics describe the distribution of individual stock-month observations rather than the volatility of an aggregate market portfolio.
 
-The evolution of the eligible investment universe is illustrated in `results/figures/universe.png`.
+The evolution of the eligible investment universe is shown below.
+
+![Eligible investment universe, 1965-2024](../results/figures/universe.png)
 
 ## 5.5 Data Validation and Limitations
 
@@ -77,3 +79,11 @@ The daily dataset was processed and validated in annual batches to reduce memory
 The main replication sample uses historical CRSP classifications through December 2024. Although a separate 2025 extension was constructed, it uses CIZ-native classification proxies and is excluded from the team's frozen official sample to preserve comparability.
 
 Quarterly earnings-announcement dates are obtained from Compustat. Because direct access to the CRSP–Compustat Merged linking tables was unavailable, the project uses a CUSIP-based matching procedure to associate Compustat announcements with CRSP securities. This alternative introduces potential coverage limitations, particularly for companies whose identifiers changed historically. The methodology and its implications are documented in the project's deviations register.
+
+## 5.6 Characteristics
+
+_Owner: Member 5. To be filled in._ This subsection covers the Chen-Zimmermann signed predictors used
+to forecast returns: which signals qualify under the coverage rule, how they are standardized, and
+how coverage changes over time. The numbers are in `results/tables/summary_chars.csv` and
+`results/tables/summary_chars_coverage.csv`, and the construction choices are deviations 2, 10 and 11
+in Appendix A.
