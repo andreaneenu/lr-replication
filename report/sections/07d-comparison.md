@@ -1,19 +1,63 @@
 # 7. Comparison with the paper and the literature
 
-_Owner: Member 7. Draft by day 6; final by 12/12. Source: `results/tables/comparison.csv`
+_Owner: Member 7. Final by 12/12. Source: `results/tables/comparison.csv`
 (`python -m lrrep.pipeline --stage comparison`), which lines up each headline number of the paper
-with ours and their difference._
+with ours and the difference. Paper values come from the tables of the February 2023 version, not
+the in-text numbers on pp. 31–32, which come from an older draft._
 
-**What we compare.** Table 6 (mean, standard deviation and Sharpe ratio of the market, unhedged and
-hedged portfolios in 1974–2021, 1974–1999 and 2000–2021), Tables 10–11 (alphas, t-statistics, adjusted
-R², and the momentum loading), and Figure 1 (variance share of the first 5 and 50 factors). Paper values
-come from the tables of the February 2023 version, not the in-text numbers on pp. 31–32, which come from an
-older draft.
+## 7.4.1 Headline: Table 6
 
-**Headline.** TODO: hedged Sharpe ours vs 2.31; does the ranking market < unhedged < hedged hold?
+Annualized Sharpe ratios (monthly mean and standard deviation in % in brackets for 1974–2021).
 
-**Where we differ and why.** TODO, linking each gap to a row in docs/DEVIATIONS.md (yearly random-forest
-retraining, characteristic subset, SVD betas as the hedge, no characteristic betas).
+| | 1974–2021 paper | ours | 1974–1999 paper | ours | 2000–2021 paper | ours |
+| --- | --- | --- | --- | --- | --- | --- |
+| Market | 0.52 (0.68 / 4.57) | 0.52 (0.68 / 4.56) | 0.48 | 0.56 | 0.46 | 0.47 |
+| Long-short, unhedged | 0.84 (1.05 / 4.33) | 0.69 (0.96 / 4.79) | 1.49 | 1.86 | 0.29 | 0.05 |
+| Beta-neutral, hedged | 2.31 (0.93 / 1.40) | 1.86 (0.80 / 1.48) | 2.32 | 3.47 | 0.91 | 0.41 |
 
-**Literature.** TODO: post-2000 decline vs McLean and Pontiff (2016); alphas vs q5 and SY vs
-Hou, Xue and Zhang (2015, 2021) and Stambaugh and Yuan (2017).
+**What replicates.** The market row matches the paper to two decimals, which confirms that our CRSP
+sample, universe filter and return timing line up with the authors'. The paper's central result also
+holds: a zero-cost portfolio hedged against the 50 largest latent factors earns a Sharpe ratio of 1.86,
+3.6 times the market's, where the APT predicts roughly zero. Hedging keeps most of the unhedged mean
+(0.80% against 0.96% a month) while cutting volatility by more than two thirds (1.48% against 4.79%),
+the same pattern as in the paper.
+
+**Where we differ.** Our hedged Sharpe ratio is 0.45 lower than the paper's over the full sample, and the
+gap sits entirely after 2000: before 2000 we are stronger than the paper (3.47 against 2.32), after 2000
+weaker (0.41 against 0.91). The hedge behaves the same in both halves (monthly volatility 1.32%, then
+1.41%); what falls is the average return (1.33%, then 0.17% a month), so the difference lies in the
+forecasts, not the hedge. The likeliest causes are recorded in docs/DEVIATIONS.md: yearly rather than
+monthly retraining of the forecasting models (row 1) and Chen-Zimmermann characteristics in place of the
+paper's characteristic set (row 2); row 15 summarizes the gap. With OLS forecasts our hedged Sharpe ratio
+is 2.65, above the paper's, so the size of the result depends on the forecasting model more than on the
+hedge.
+
+## 7.4.2 Factors explain variance but are not priced: Figure 1 and Table 2
+
+| | paper | ours |
+| --- | --- | --- |
+| Variance share of the first 5 factors | ≈ 10% | 29% |
+| Variance share of the first 50 factors | ≈ 50% | 54% |
+| Sharpe ratio, exposure to factor 1 | 0.08 | 0.01 |
+| Sharpe ratio, exposure to factor 4 | 0.14 | 0.17 |
+
+The qualitative result replicates: returns are high-dimensional (it takes 41 factors to explain half
+the variance), and portfolios with pure exposure to a single factor earn no meaningful premium. Our first
+factor is much stronger than the paper's (22% against about 8% of variance). Member 3 traced this to the
+universe: without the NYSE size filter the share falls close to the paper's, which suggests the paper's
+Figure 1 used a broader universe than its caption states (Section 7.1).
+
+## 7.4.3 Alphas: Tables 10–11
+
+TODO when `table10.csv` exists: hedged and unhedged alphas, t-statistics and the momentum loading,
+ours against the paper (Section 8b).
+
+## 7.4.4 Relation to the literature
+
+The decline of the strategy after 2000 matches McLean and Pontiff (2016), who find that anomaly returns
+fall after publication. Our extension adds an out-of-sample test of the paper itself: after its May 2020
+SSRN posting the hedged Sharpe ratio falls from 1.90 to 0.58 over 55 months, smaller but still positive,
+while the unhedged portfolio earns nothing (Section 7c). The concentration of returns around earnings
+announcements (2.8 times an even spread, Section 8c) is in line with Engelberg, McLean and Pontiff (2018),
+who find that anomaly returns cluster on news days, which fits mispricing corrected when cash-flow news
+arrives better than compensation for risk.
