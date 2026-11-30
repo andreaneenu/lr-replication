@@ -23,7 +23,11 @@ Update at the end of every work session (newest entry on top). Only Member 1 edi
     Member 5 keeps 10-11 (their status file cites those numbers); Member 4's 10/11/12 became
     12/13/14 and Member 6's 13 became 15. Rows 1-9 are untouched, so the two references in the
     report (section 08b "row 8", section 08c "deviation #9") still point at the right rows.
-    **Member 4's status file now cites stale numbers** (it already did) -- they should refresh it.
+    Member 4's status file needs three fixes, and one of them is mine: its "#8" (mu_rf) and "#10"
+    (blocked builds) were already wrong before this change -- their own rebase renumbered the rows
+    without updating the prose -- but "my DEVIATIONS rows renumbered to 10-12" was correct until I
+    moved them. The collision forced a choice: Members 4 and 5 both cite 10/11, so one status file
+    had to go stale either way.
   - New deviation row 16, and it is mine, not Member 6's: `formation_panel` requires a non-missing
     `exret` at t+1, so a stock in its final CRSP month is never held. That is what
     `docs/members/member-6.md` line 34 told Member 6 to build. Measured on the real panel rather
