@@ -27,29 +27,37 @@ from lrrep.portfolios.factor_exposure import (
 from lrrep.stats import nw_mean_test
 
 
-def _panel(mu_hat, betas_svd, crsp_monthly, mu_col: str, k: int) -> pd.DataFrame:
+def _panel(mu_hat, betas_svd, crsp_monthly, mu_col: str, k: int, sample_k: int | None = None) -> pd.DataFrame:
+    """Rows for the cross-sectional regressions.
+
+    `sample_k` (default k) fixes which stocks are in the sample: those with beta_1..beta_sample_k.
+    Passing sample_k > k gives the "mu only" regression on exactly the stocks the beta
+    specifications use, so a change in t-statistics cannot come from a change in the sample.
+    """
+    sample_k = k if sample_k is None else sample_k
     cur = crsp_monthly[["permno", "month", "in_universe"]]
     nxt = crsp_monthly[["permno", "month", "exret"]].copy()
     nxt["month"] = nxt["month"] - pd.offsets.MonthEnd(1)  # t+1 return indexed by formation month t
     nxt = nxt.rename(columns={"exret": "exret_next"})
-    bcols = [f"beta_{j}" for j in range(1, k + 1)]
+    bcols = [f"beta_{j}" for j in range(1, sample_k + 1)]
     d = (mu_hat[["permno", "month", mu_col]]
          .merge(cur, on=["permno", "month"])
          .merge(nxt, on=["permno", "month"]))
     # filter before the wide beta merge: same rows, but avoids copying a 50-column panel twice
     d = d[d["in_universe"].astype(bool)].dropna(subset=[mu_col, "exret_next"])
-    if k > 0:
+    if sample_k > 0:
         d = d.merge(_beta_slice(betas_svd, bcols), on=["permno", "month"]).dropna(subset=bcols)
     return d
 
 
-def monthly_slopes(mu_hat, betas_svd, crsp_monthly, mu_col: str, k: int) -> pd.DataFrame:
+def monthly_slopes(mu_hat, betas_svd, crsp_monthly, mu_col: str, k: int,
+                   sample_k: int | None = None) -> pd.DataFrame:
     """One row per formation month: slopes of the cross-sectional OLS.
 
     exret_{t+1} = a + b*mu_hat_t [+ c_1 beta_1,t + ... + c_k beta_k,t]. k = 0 means mu_hat only.
     Columns: const, mu, [beta_1..beta_k], r2, n. Index: formation month.
     """
-    d = _panel(mu_hat, betas_svd, crsp_monthly, mu_col, k)
+    d = _panel(mu_hat, betas_svd, crsp_monthly, mu_col, k, sample_k)
     xcols = [mu_col] + [f"beta_{j}" for j in range(1, k + 1)]
     names = ["const", "mu"] + [f"beta_{j}" for j in range(1, k + 1)]
     out = {}
@@ -89,8 +97,10 @@ def table8(slopes_by_spec: dict[str, pd.DataFrame], save: bool = True) -> pd.Dat
     return out
 
 
-def _controls_label(k: int) -> str:
-    return "mu only" if k == 0 else f"mu + {k} betas"
+def _controls_label(k: int, sample_k: int) -> str:
+    if k == 0:
+        return "mu only" if sample_k == 0 else f"mu only, {sample_k}-beta sample"
+    return f"mu + {k} betas"
 
 
 def _in_window(slopes: pd.DataFrame, start: str, end: str) -> pd.DataFrame:
@@ -112,32 +122,35 @@ def run(fake: bool = False, mu_col: str | None = None, block_months: int = 120) 
     main = mu_col or ("mu_rf" if mu["mu_rf"].notna().any() else "mu_ols")
     others = [c for c in ("mu_rf", "mu_lasso", "mu_ols") if c != main and mu[c].notna().any()]
     models = [main] + others
-    ks = [0, 5, k_main]
+    # (regressors, sample). The second "mu only" uses the stocks the beta specs use, so the change
+    # in t-statistics across specifications cannot be a change in the sample.
+    ks = [(0, 0), (0, k_main), (5, 5), (k_main, k_main)]
 
     # Each month's cross-sectional regression stands alone, so run the panel in blocks of formation
     # months: the real betas_svd is ~1 GB and does not fit alongside the merged panel.
     months = sorted(set(beta_months(fake)) | set(pd.DatetimeIndex(mu["month"].unique())))
     blocks = _month_blocks(months, block_months)
-    parts: dict[tuple[str, int], list[pd.DataFrame]] = {(m, k): [] for m in models for k in ks}
+    parts: dict[tuple[str, int, int], list[pd.DataFrame]] = {
+        (m, k, sk): [] for m in models for k, sk in ks}
     for i, block in enumerate(blocks, 1):
         mo = pd.DatetimeIndex(block)
         mu_b = mu[mu["month"].isin(mo)]
         crsp_b = crsp[crsp["month"].isin(mo.union(mo + pd.offsets.MonthEnd(1)))]
         betas = load_betas(k_main, fake, months=block)
         for m in models:
-            for k in ks:
-                slope = monthly_slopes(mu_b, betas, crsp_b, m, k)
+            for k, sk in ks:
+                slope = monthly_slopes(mu_b, betas, crsp_b, m, k, sk)
                 if len(slope):
-                    parts[(m, k)].append(slope)
+                    parts[(m, k, sk)].append(slope)
         print(f"  table8 block {i}/{len(blocks)}: {len(block)} months", flush=True)
         del betas, mu_b, crsp_b
     slopes = {key: (pd.concat(v).sort_index() if v else pd.DataFrame()) for key, v in parts.items()}
     specs = {}
     for label, start, end in sample_windows():
         for m in models if label.endswith("(paper)") else [main]:
-            for k in ks:
-                w = _in_window(slopes[(m, k)], start, end)
+            for k, sk in ks:
+                w = _in_window(slopes[(m, k, sk)], start, end)
                 if len(w):
                     tag = f"{m}{' [main]' if m == main else ''}"
-                    specs[f"{label} | {tag} | {_controls_label(k)}"] = w
+                    specs[f"{label} | {tag} | {_controls_label(k, sk)}"] = w
     table8(specs)
