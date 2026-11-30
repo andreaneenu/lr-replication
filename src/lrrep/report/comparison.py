@@ -14,8 +14,9 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from lrrep.config import results_dir
+from lrrep.config import CFG, results_dir
 from lrrep.io import load, save_table
+from lrrep.stats import subperiod
 
 # Paper Table 6: monthly mean (%), monthly std. dev (%), annualized Sharpe.
 PAPER_TABLE6 = {
@@ -98,9 +99,10 @@ def _table10_rows(t10: pd.DataFrame | None) -> list[dict]:
 
 
 def _figure1_rows(fake: bool) -> list[dict]:
-    """Average across months of the cumulative variance share of the first k factors."""
+    """Average across months of the cumulative variance share of the first k factors, over the
+    replication sample (CFG sample.start .. paper_end), as in Figure 1."""
     try:
-        e = load("eigen", fake)
+        e = subperiod(load("eigen", fake), CFG["sample"]["start"], CFG["sample"]["paper_end"])
     except FileNotFoundError:
         e = None
     rows = []
