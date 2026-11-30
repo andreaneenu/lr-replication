@@ -1,3 +1,79 @@
-# 5. Data sources + summary statistics table
+# 5. Data Sources and Summary Statistics
 
-_Owner: Member 2 (5 adds characteristics summary). Draft by day 6; final by 12/12._
+## 5.1 Data Sources and Sample Period
+
+Our analysis uses daily and monthly U.S. equity returns obtained from the Center for Research in Security Prices (CRSP), accessed through Wharton Research Data Services (WRDS). We use the CRSP CIZ monthly (`msf_v2`) and daily (`dsf_v2`) stock files, supplemented with historical security classifications from the legacy CRSP `msenames` table. Market excess returns and risk-free rates are obtained from the Kenneth R. French Data Library.
+
+The available CRSP sample spans January 1965 through December 2024, providing 60 years of historical observations. The original replication period follows the paper's sample, ending in December 2021. The additional historical observations support the estimation of rolling factor exposures and the evaluation of the methodology beyond the paper's original sample.
+
+The monthly dataset contains **4,671,509 stock-month observations** across 38,153 unique securities, while the daily dataset contains **47,897,659 stock-day observations**. The investment-universe selection criteria identify 1,349,751 eligible stock-month observations.
+
+## 5.2 Investment Universe Construction
+
+We construct the investment universe following the paper's eligibility criteria. Securities must satisfy the following conditions at the end of each month:
+
+1. The security is an ordinary common share, identified by historical CRSP share codes 10 or 11.
+2. The security trades on the NYSE, AMEX, or Nasdaq, corresponding to historical exchange codes 1, 2, or 3.
+3. Its market capitalization is at least the 20th percentile of the NYSE reference distribution for that month.
+
+The size threshold is recalculated monthly using contemporaneously available information. Market capitalization is expressed in millions of U.S. dollars.
+
+Historical share and exchange classifications are matched to monthly observations using their effective validity dates. This avoids assigning a security a classification from a different historical period.
+
+We retain observations outside the eligible universe, marking them with `in_universe = False`, rather than deleting them from the underlying monthly panel.
+
+The resulting investment universe contains approximately **1,875 stocks per month**, ranging from 1,056 to 3,197 stocks across the sample.
+
+## 5.3 Return Construction and Data Cleaning
+
+Monthly CRSP CIZ total returns are used directly. Unlike the legacy CRSP format, the CIZ total-return field incorporates the applicable delisting-return methodology, so separate legacy delisting returns are not compounded again.
+
+Monthly excess returns are calculated by subtracting the contemporaneous risk-free rate from the stock's monthly total return. Daily excess returns are constructed analogously using daily risk-free rates.
+
+Missing stock returns are not replaced with artificial values. In the monthly dataset, missing returns are retained as missing observations. For the daily dataset, observations without valid stock returns are excluded from the processed return panel.
+
+Historical security classifications are matched using the validity periods of the legacy CRSP records. Of the monthly observations, 25,746 could not be assigned valid historical classifications and are excluded from the eligible universe while remaining in the underlying dataset.
+
+Among the 1,349,751 eligible stock-month observations, 286 have missing monthly returns. These observations are preserved rather than imputed.
+
+The processed daily dataset contains no missing returns, risk-free rates, or excess returns. Daily excess-return calculations were also checked for numerical consistency.
+
+## 5.4 Summary Statistics
+
+Table 1 reports descriptive statistics by decade for the eligible investment universe. The table summarizes the number of eligible stocks per month, cross-sectional excess-return statistics, market capitalization, and total eligible stock-month observations.
+
+**Table 1. Summary Statistics of the CRSP Investment Universe, 1965–2024**
+
+| Decade | Avg. stocks/month | Min. stocks | Max. stocks | Mean excess return (%) | SD excess return (%) | Median market cap ($m) |
+|---|---:|---:|---:|---:|---:|---:|
+| 1965–1969 | 1,109 | 1,056 | 1,181 | 1.09 | 9.78 | 153.75 |
+| 1970s | 1,577 | 1,159 | 1,844 | 0.86 | 11.47 | 132.42 |
+| 1980s | 1,817 | 1,684 | 1,963 | 1.38 | 11.20 | 300.93 |
+| 1990s | 2,366 | 1,851 | 3,030 | 2.04 | 14.28 | 587.82 |
+| 2000s | 2,059 | 1,768 | 3,197 | 1.45 | 16.94 | 1,372.03 |
+| 2010s | 1,826 | 1,733 | 1,965 | 1.64 | 12.04 | 2,546.77 |
+| 2020–2024 | 2,095 | 1,853 | 2,354 | 1.57 | 17.80 | 3,287.86 |
+
+*Notes:* Returns are monthly decimal returns converted to percentages for presentation. Mean and standard deviation are calculated over eligible stock-month observations with available excess returns. Market capitalization is measured in millions of nominal U.S. dollars. The first and last decades contain five years each.
+
+The number of eligible securities increases substantially between the 1960s and 1990s, reaching an average of approximately 2,366 stocks per month during the 1990s. The universe subsequently contracts during the 2000s and 2010s before expanding again in the early 2020s.
+
+Median market capitalization increases considerably over the sample, reflecting changes in the size composition of the eligible universe and the nominal valuation of publicly traded companies.
+
+The standard deviation of individual stock excess returns is particularly elevated during the 2000s and the 2020–2024 period. These statistics describe the distribution of individual stock-month observations rather than the volatility of an aggregate market portfolio.
+
+The evolution of the eligible investment universe is illustrated in `results/figures/universe.png`.
+
+## 5.5 Data Validation and Limitations
+
+The monthly dataset was validated against the project's shared file contract, including required variables, data types, unique security-month keys, and calendar month-end dates.
+
+Additional screening identified 31 monthly returns exceeding 1,000%, of which five belong to the eligible investment universe. The daily dataset contains two returns exceeding the same threshold. No returns below −100% were identified. These observations were retained rather than automatically winsorized or removed, pending source-level verification.
+
+A daily-history screening identified 496 within-year intervals longer than ten calendar days, with a maximum interval of 334 days. Such gaps may reflect trading suspensions, interruptions in trading, or source-data coverage. They are not automatically interpreted as errors.
+
+The daily dataset was processed and validated in annual batches to reduce memory requirements. The available checks found no missing processed daily returns or inconsistencies in excess-return calculations. A full global duplicate-key check across all daily observations remains an additional verification item.
+
+The main replication sample uses historical CRSP classifications through December 2024. Although a separate 2025 extension was constructed, it uses CIZ-native classification proxies and is excluded from the team's frozen official sample to preserve comparability.
+
+Quarterly earnings-announcement dates are obtained from Compustat. Because direct access to the CRSP–Compustat Merged linking tables was unavailable, the project uses a CUSIP-based matching procedure to associate Compustat announcements with CRSP securities. This alternative introduces potential coverage limitations, particularly for companies whose identifiers changed historically. The methodology and its implications are documented in the project's deviations register.
