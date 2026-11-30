@@ -14,6 +14,10 @@ Update at the end of every work session (newest entry on top). Only Member 1 edi
     any real run.
   - `docs/TEAM.md` filled in: names in First-Middle-Last form, members numbered alphabetically by
     first name. Emails deliberately left out (public repo). Three GitHub handles still unknown.
+    **Corrected afterwards:** I had Members 5 and 6 the wrong way round. Sorting on "Sri" put
+    Siddhartha at 6, but the team sorted on "Siddhartha", so he is 5 and Snehal is 6. The repo
+    agrees: `docs/status/member-5.md` and `forecast/` are Siddhartha's, `docs/status/member-6.md`
+    and `main_portfolios.py`/`costs.py` are Snehal's.
   - **Fixed: a `--fake` run overwrote the committed real tables and figures.** `save_table` and
     `figure_path` ignored the fake flag, so `make run-fake` rewrote `table2`, `table8`,
     `cashflow_news`, `figure1`, `figure4` and more with synthetic numbers; `make test` did the same
