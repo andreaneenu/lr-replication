@@ -30,7 +30,9 @@ month-t SVD betas instead (same hedged space up to rotation; record in DEVIATION
 
 min 1/2 w'Ωw s.t. w'ι = 0, w'β_k = 1, w'β_j = 0 for j ≠ k (eqs 15-18). Ω = I (equal weight) or
 diag(1/mktcap). Table 2: zero-cost exposure portfolios have Sharpe ratios near zero
-(e.g. 0.08 for the first PC, 0.14 for the fourth).
+(0.05 for the first PC, 0.14 for the fourth; annualized). Careful: the paper's Table 2 reports a
+MEAN row and a SHARPE row, and the first PC's MEAN is 0.08. An earlier version of this note quoted
+0.08 as the first PC's Sharpe, which is wrong. Full side-by-side in report section 7.2.
 
 ## Section 2.4: return forecasts (Member 5)
 

@@ -38,7 +38,7 @@ hedge.
 | --- | --- | --- |
 | Variance share of the first 5 factors | ≈ 10% | 29% |
 | Variance share of the first 50 factors | ≈ 50% | 54% |
-| Sharpe ratio, exposure to factor 1 | 0.08 | 0.01 |
+| Sharpe ratio, exposure to factor 1 | 0.05 | 0.01 |
 | Sharpe ratio, exposure to factor 4 | 0.14 | 0.17 |
 
 The qualitative result replicates: returns are high-dimensional (it takes 41 factors to explain half
@@ -64,10 +64,14 @@ where the paper's do not. Details in Section 8b.
 
 ## 7.4.4 Relation to the literature
 
-The decline of the strategy after 2000 matches McLean and Pontiff (2016), who find that anomaly returns
-fall after publication. Our extension adds an out-of-sample test of the paper itself: after its May 2020
-SSRN posting the hedged Sharpe ratio falls from 1.90 to 0.58 over 55 months, smaller but still positive,
-while the unhedged portfolio earns nothing (Section 7c). The concentration of returns around earnings
+Anomaly decay is well documented: McLean and Pontiff (2016) find that anomaly returns fall by about a
+third out of sample and by a further third after publication. Our strategy does decay, but the timing
+does not line up with this paper's publication. The hedged Sharpe ratio is 3.47 before 2000, 0.41 over
+2000-2021, and 0.58 in the 55 months after the May 2020 SSRN posting, which is slightly *higher* than
+the two decades that preceded it. Measuring the fall against the whole 1974-2020 average of 1.90 would
+overstate it, because that average is dominated by the strong pre-2000 years. Whatever caused the
+decline was in place long before the paper was public, so we report it as decay rather than as a
+publication effect. The unhedged portfolio earns nothing after 2020 (Section 7c). The concentration of returns around earnings
 announcements (2.8 times an even spread, Section 8c) is in line with Engelberg, McLean and Pontiff (2018),
 who find that anomaly returns cluster on news days, which fits mispricing corrected when cash-flow news
 arrives better than compensation for risk.

@@ -16,13 +16,14 @@ what is left to do, this file wins; tell Member 1 so it gets fixed.
 
 | | done | left |
 | --- | --- | --- |
-| Pull requests merged | 19 of 21 | #18 and #20 open |
+| Pull requests merged | 20 of 21 | only #18 open |
 | Pipeline stages implemented | 13 of 14 | 1, and it is the optional one |
-| Result tables and figures from real data | **18 of 21** | 3, in Member 7's open PR #20 |
+| Result tables and figures from real data | **21 of 21** | **none. The analysis is complete.** |
 | Report sections drafted | **11 of 16** | 5: three are Member 6's, two are Member 1's |
 | Slides | see below | the live deck is outside the repo |
 
-Analysis and code: ~100% done once #20 merges. Write-up: ~70%. Nothing is blocked on anyone, and
+Analysis and code: **done**. Every table and figure in `docs/CONTRACTS.md` now exists from a
+real-data run. Write-up: ~70%. Nothing is blocked on anyone, and
 nothing needs rerunning.
 
 The five report sections still outstanding are **07b, 07c and 08a (Member 6)** and **09 and 10
@@ -85,20 +86,18 @@ newer.
 
 ### Member 7, Sriya Nelluri
 
-**Delivered, in open PR #20:** `table10.csv`, `table10_post.csv`, `comparison.csv` and
+**Delivered and merged (PR #20).** `table10.csv`, `table10_post.csv`, `comparison.csv` and
 `table10_alphas.png`, plus report sections 07d and 08b and DEVIATIONS row 17. No standard factor
 model explains the hedged return: alphas of 0.71 to 0.83% a month under CAPM, FF3, FF5+UMD, q5 and
-Stambaugh-Yuan, adjusted R-squared never above 0.09. The comparison table is now 65 of 65 filled.
-Reviewed by Member 1, one change requested (below).
+Stambaugh-Yuan, adjusted R-squared never above 0.09. The comparison table is 65 of 65 filled. These
+were the last missing results in the project.
 
-**One change requested in #20.** Section 7.4.4 says the hedged Sharpe ratio "falls from 1.90 to 0.58"
-after the May 2020 posting. The 1.90 is the whole 1974 to 2020-05 average, which blends the strong
-pre-2000 era with the weak 2000s; against 2000-2021's 0.41 the post-publication figure is slightly
-*higher*. See the framing section above. The McLean and Pontiff citation in the same paragraph
-attributes the post-2000 decline to publication of a paper that appeared in 2020.
+Member 1 has since corrected two things in section 07d: the paper's factor-1 Sharpe is 0.05, not
+0.08 (0.08 is its mean), and 7.4.4 measured the post-publication fall against the whole 1974-2020
+average rather than the regime that preceded it. See the framing section above.
 
-**Then the deck, which you lead.** Also worth using GitHub's "Reviewers" rather than "Assignees" when
-you want someone to review: an assignee generates no review request and no recorded approval.
+**Left: the deck**, which you lead. Also worth using GitHub's "Reviewers" rather than "Assignees"
+when you want someone to review: an assignee generates no review request and no recorded approval.
 
 ### Member 6, Snehal Sinha
 
