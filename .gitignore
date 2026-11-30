@@ -25,3 +25,6 @@ notebooks/**/*.ipynb
 .vscode/
 .idea/
 report/appendix_code.md
+
+# results from fake-data runs (never committed; real results live in results/)
+results/fake/

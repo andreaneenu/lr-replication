@@ -32,8 +32,26 @@ def data_dir(fake: bool = False) -> Path:
     return p if p.is_absolute() else REPO_ROOT / p
 
 
+_FAKE_RESULTS = False
+
+
+def use_fake_results(fake: bool = True) -> None:
+    """Send tables and figures to results/fake/ instead of results/.
+
+    The pipeline calls this on --fake, and the test suite calls it for every test, so that a run on
+    synthetic data can never overwrite a table or figure produced from real data. Nothing else needs
+    to change: every member writes through lrrep.io.save_table / figure_path, which ask results_dir()
+    where to put the file.
+    """
+    global _FAKE_RESULTS
+    _FAKE_RESULTS = bool(fake)
+
+
 def results_dir() -> Path:
+    """Where tables and figures go. results/ for real runs, results/fake/ after use_fake_results()."""
     p = REPO_ROOT / CFG["paths"]["results_dir"]
+    if _FAKE_RESULTS:
+        p = p / "fake"
     (p / "tables").mkdir(parents=True, exist_ok=True)
     (p / "figures").mkdir(parents=True, exist_ok=True)
     return p

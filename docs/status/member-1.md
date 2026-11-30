@@ -2,6 +2,46 @@
 
 Update at the end of every work session (newest entry on top). Only Member 1 edits this file.
 
+## 2026-11-29
+
+- **Done:**
+  - Team review of everything on `main` (all 12 PRs merged; #11 merged during the review). `main` is
+    green: ruff clean, 52 tests pass with 0 skipped, `pipeline --all --fake --keep-going` completes
+    every stage except `importance` (Member 5, optional). No data, credentials or `.env` in git
+    history; every committed table checked to be from a real-data run.
+  - All 13 contract files confirmed in the shared folder, every one ending 2024-12
+    (`portfolio_weights` 2024-11, correct). `LRREP_DATA_DIR` is not set by default: set it before
+    any real run.
+  - `docs/TEAM.md` filled in: names in First-Middle-Last form, members numbered alphabetically by
+    first name. Emails deliberately left out (public repo). Three GitHub handles still unknown.
+  - **Fixed: a `--fake` run overwrote the committed real tables and figures.** `save_table` and
+    `figure_path` ignored the fake flag, so `make run-fake` rewrote `table2`, `table8`,
+    `cashflow_news`, `figure1`, `figure4` and more with synthetic numbers; `make test` did the same
+    to `table10`, `table10_post` and `comparison`. Fake runs and tests now write to `results/fake/`
+    (gitignored). No member module changed.
+  - `docs/DEVIATIONS.md` renumbered and sorted: Members 4 and 5 had both claimed rows 10 and 11.
+    Member 5 keeps 10-11 (their status file cites those numbers); Member 4's 10/11/12 became
+    12/13/14 and Member 6's 13 became 15. Rows 1-9 are untouched, so the two references in the
+    report (section 08b "row 8", section 08c "deviation #9") still point at the right rows.
+    Member 4's status file needs three fixes, and one of them is mine: its "#8" (mu_rf) and "#10"
+    (blocked builds) were already wrong before this change -- their own rebase renumbered the rows
+    without updating the prose -- but "my DEVIATIONS rows renumbered to 10-12" was correct until I
+    moved them. The collision forced a choice: Members 4 and 5 both cite 10/11, so one status file
+    had to go stale either way.
+  - New deviation row 16, and it is mine, not Member 6's: `formation_panel` requires a non-missing
+    `exret` at t+1, so a stock in its final CRSP month is never held. That is what
+    `docs/members/member-6.md` line 34 told Member 6 to build. Measured on the real panel rather
+    than left as a worry: 830 of 1,160,408 candidate stock-months dropped (0.072%), per-month mean
+    0.069%, max 0.434% (1998-12), 209 of 611 months drop none. Too small to explain any of the gap
+    to the paper's Sharpe.
+- **Next:** full real run (it also produces Member 7's four missing outputs); draft report
+  sections 2 and 3.
+- **Blocked on:** nothing. Member 7's `table10`, `table10_post`, `comparison` and `table10_alphas.png`
+  are the last missing outputs; every input they need is in the shared folder.
+- **Files delivered to the shared folder:** none (integration only).
+- **Decisions / deviations:** `sample.end` stays at 2024-12 for the presentation (CRSP ends 2024-12;
+  characteristics reach 2025-12) -- proposed, not yet confirmed with Member 2.
+
 ## YYYY-MM-DD
 
 - **Done:**
