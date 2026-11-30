@@ -12,6 +12,8 @@ hedged vs 0.84 unhedged vs 0.52 market, 1974-2021), which contradicts the Arbitr
 incl. COVID) and after trading costs, and do its returns arrive with earnings (cash-flow) news?
 
 **Our scope:** a 7-day, 7-person replication and extension with documented simplifications.
+**Where the project stands today, and what is left: [docs/STATE.md](docs/STATE.md) — read this first.**
+
 Course requirements and where each is covered: [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md). **The plan (goal, scope, roles, schedule, risks): [docs/PLAN.md](docs/PLAN.md).**
 Deviations from the paper: [docs/DEVIATIONS.md](docs/DEVIATIONS.md).
 
