@@ -3,6 +3,9 @@
     python -m lrrep.pipeline --list
     python -m lrrep.pipeline --stage betas --fake      # one stage on fake data
     python -m lrrep.pipeline --all --fake --keep-going # everything; skip stages not built yet
+
+A --fake run writes its tables and figures to results/fake/, never to results/, so synthetic
+numbers cannot overwrite a real-data result.
     python -m lrrep.pipeline --all                     # the final real run (Member 1, day 4)
 """
 from __future__ import annotations
@@ -43,6 +46,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--keep-going", action="store_true", help="skip stages that raise NotImplementedError")
     p.add_argument("--list", action="store_true")
     a = p.parse_args(argv)
+    if a.fake:
+        # synthetic numbers must never land in results/ (see config.use_fake_results)
+        from lrrep.config import use_fake_results
+        use_fake_results()
+        print("fake run: tables and figures go to results/fake/")
     if a.list or not (a.stage or a.all):
         for s, m, o in STAGES:
             print(f"{s:18s} Member {o}  {m}")
