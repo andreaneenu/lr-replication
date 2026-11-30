@@ -49,6 +49,15 @@ spread would give, and the announcement-day piece is strongly significant on its
 The unhedged portfolio is slightly less concentrated (2.6×), which is what one would expect if the
 hedging strips out factor exposure and leaves relatively more of the stock-specific mispricing.
 
+Our total of 0.741% a month for the hedged portfolio is a little below the 0.795% that Table 6
+reports for the same 576 months. The difference is construction, not data: this test *sums* daily
+excess returns within the holding month so that the announcement-day and other-day pieces add
+exactly to the total, while Table 6 compounds the monthly return. The two series correlate 0.989
+and differ by 5.4 bp a month on average (annualized Sharpe 1.78 here against 1.86 in Table 6). No
+stock-months are lost in the process — every stock-month carrying portfolio weight has daily data.
+The shares below are unaffected either way, because numerator and denominator use the same
+construction.
+
 We read this as evidence on the cash-flow news side: a disproportionate share of the return arrives
 exactly when earnings news does, which fits the mispricing-corrected-by-information story rather
 than a steadily accruing risk premium. Two honest qualifications. First, 2.8× is real but well below

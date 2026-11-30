@@ -4,6 +4,11 @@ spec,term,Mean,NW t-stat
 1974-01..2021-12 (paper) | mu_rf [main] | mu only,R2 (avg),0.01658527851791676,
 1974-01..2021-12 (paper) | mu_rf [main] | mu only,N stocks (avg),1981.1024305555557,
 1974-01..2021-12 (paper) | mu_rf [main] | mu only,N months,576.0,
+"1974-01..2021-12 (paper) | mu_rf [main] | mu only, 50-beta sample",const,0.008277126158709514,4.0345435708489195
+"1974-01..2021-12 (paper) | mu_rf [main] | mu only, 50-beta sample",mu,0.5661608429140881,4.904887545896283
+"1974-01..2021-12 (paper) | mu_rf [main] | mu only, 50-beta sample",R2 (avg),0.017540046911507352,
+"1974-01..2021-12 (paper) | mu_rf [main] | mu only, 50-beta sample",N stocks (avg),1889.1909722222222,
+"1974-01..2021-12 (paper) | mu_rf [main] | mu only, 50-beta sample",N months,576.0,
 1974-01..2021-12 (paper) | mu_rf [main] | mu + 5 betas,const,0.006163675754821673,4.175329819955646
 1974-01..2021-12 (paper) | mu_rf [main] | mu + 5 betas,mu,0.5270550802456413,6.166362098443437
 1974-01..2021-12 (paper) | mu_rf [main] | mu + 5 betas,R2 (avg),0.09594297709871608,
@@ -19,6 +24,11 @@ spec,term,Mean,NW t-stat
 1974-01..2021-12 (paper) | mu_lasso | mu only,R2 (avg),0.008796303411210158,
 1974-01..2021-12 (paper) | mu_lasso | mu only,N stocks (avg),1981.1024305555557,
 1974-01..2021-12 (paper) | mu_lasso | mu only,N months,576.0,
+"1974-01..2021-12 (paper) | mu_lasso | mu only, 50-beta sample",const,0.004853460055404419,2.05197270772997
+"1974-01..2021-12 (paper) | mu_lasso | mu only, 50-beta sample",mu,0.7289210151089329,6.147771434651157
+"1974-01..2021-12 (paper) | mu_lasso | mu only, 50-beta sample",R2 (avg),0.00933072024158326,
+"1974-01..2021-12 (paper) | mu_lasso | mu only, 50-beta sample",N stocks (avg),1889.1909722222222,
+"1974-01..2021-12 (paper) | mu_lasso | mu only, 50-beta sample",N months,576.0,
 1974-01..2021-12 (paper) | mu_lasso | mu + 5 betas,const,0.0019433790447550895,1.0192722145451016
 1974-01..2021-12 (paper) | mu_lasso | mu + 5 betas,mu,0.8743798628260694,6.6817785757146915
 1974-01..2021-12 (paper) | mu_lasso | mu + 5 betas,R2 (avg),0.0945406016339328,
@@ -34,6 +44,11 @@ spec,term,Mean,NW t-stat
 1974-01..2021-12 (paper) | mu_ols | mu only,R2 (avg),0.013152580284857267,
 1974-01..2021-12 (paper) | mu_ols | mu only,N stocks (avg),1981.1024305555557,
 1974-01..2021-12 (paper) | mu_ols | mu only,N months,576.0,
+"1974-01..2021-12 (paper) | mu_ols | mu only, 50-beta sample",const,0.006393062016240461,2.8334277475021192
+"1974-01..2021-12 (paper) | mu_ols | mu only, 50-beta sample",mu,0.3774990170291992,4.525201883144107
+"1974-01..2021-12 (paper) | mu_ols | mu only, 50-beta sample",R2 (avg),0.013831771562192665,
+"1974-01..2021-12 (paper) | mu_ols | mu only, 50-beta sample",N stocks (avg),1889.1909722222222,
+"1974-01..2021-12 (paper) | mu_ols | mu only, 50-beta sample",N months,576.0,
 1974-01..2021-12 (paper) | mu_ols | mu + 5 betas,const,0.003846533401215509,2.4065912794159368
 1974-01..2021-12 (paper) | mu_ols | mu + 5 betas,mu,0.4648588590956694,7.49494292910415
 1974-01..2021-12 (paper) | mu_ols | mu + 5 betas,R2 (avg),0.09583975402031143,
@@ -49,6 +64,11 @@ spec,term,Mean,NW t-stat
 1974-01..2024-12 (extension) | mu_rf [main] | mu only,R2 (avg),0.017091296195279125,
 1974-01..2024-12 (extension) | mu_rf [main] | mu only,N stocks (avg),1987.7581699346406,
 1974-01..2024-12 (extension) | mu_rf [main] | mu only,N months,612.0,
+"1974-01..2024-12 (extension) | mu_rf [main] | mu only, 50-beta sample",const,0.007782776258583958,3.912872157302513
+"1974-01..2024-12 (extension) | mu_rf [main] | mu only, 50-beta sample",mu,0.5500492039076188,5.010088088128439
+"1974-01..2024-12 (extension) | mu_rf [main] | mu only, 50-beta sample",R2 (avg),0.018095108307868712,
+"1974-01..2024-12 (extension) | mu_rf [main] | mu only, 50-beta sample",N stocks (avg),1897.6846405228757,
+"1974-01..2024-12 (extension) | mu_rf [main] | mu only, 50-beta sample",N months,612.0,
 1974-01..2024-12 (extension) | mu_rf [main] | mu + 5 betas,const,0.005324721282726974,3.5351332912992746
 1974-01..2024-12 (extension) | mu_rf [main] | mu + 5 betas,mu,0.5039877955898868,6.160724952715747
 1974-01..2024-12 (extension) | mu_rf [main] | mu + 5 betas,R2 (avg),0.09752858755434564,
@@ -64,6 +84,11 @@ spec,term,Mean,NW t-stat
 2022-01..2024-12 (post-paper) | mu_rf [main] | mu only,R2 (avg),0.025187579033076935,
 2022-01..2024-12 (post-paper) | mu_rf [main] | mu only,N stocks (avg),2094.25,
 2022-01..2024-12 (post-paper) | mu_rf [main] | mu only,N months,36.0,
+"2022-01..2024-12 (post-paper) | mu_rf [main] | mu only, 50-beta sample",const,-0.00012682214342488247,-0.018833263779992653
+"2022-01..2024-12 (post-paper) | mu_rf [main] | mu only, 50-beta sample",mu,0.29226297980411087,2.120147605355258
+"2022-01..2024-12 (post-paper) | mu_rf [main] | mu only, 50-beta sample",R2 (avg),0.0269760906496505,
+"2022-01..2024-12 (post-paper) | mu_rf [main] | mu only, 50-beta sample",N stocks (avg),2033.5833333333333,
+"2022-01..2024-12 (post-paper) | mu_rf [main] | mu only, 50-beta sample",N months,36.0,
 2022-01..2024-12 (post-paper) | mu_rf [main] | mu + 5 betas,const,-0.008098550270788174,-1.4655215076944739
 2022-01..2024-12 (post-paper) | mu_rf [main] | mu + 5 betas,mu,0.1349112410978185,2.0264735195555077
 2022-01..2024-12 (post-paper) | mu_rf [main] | mu + 5 betas,R2 (avg),0.12289835484441859,
