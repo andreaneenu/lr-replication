@@ -2,6 +2,69 @@
 
 Update at the end of every work session (newest entry on top). Only Member 1 edits this file.
 
+## 2026-11-30 (evening)
+
+- **Done:**
+  - PR #20 merged, so **all 21 result tables and figures now exist from real-data runs**. The
+    analysis is complete; what remains is writing.
+  - Section 2's Table 10 placeholder replaced with the real finding: no standard factor model
+    explains the hedged return (alpha 0.71-0.83%/mo under five models, adjusted R-squared never
+    above 0.09). Checked against `table10.csv`.
+  - **Corrected a paper number that was wrong in three places.** Member 4 found that the paper's
+    Table 2 Sharpe for factor 1 is 0.05, not 0.08; 0.08 is its MEAN. Verified without the PDF by
+    checking that the paper's own Table 2 reconciles (Sharpe = mean/sd x sqrt(12)) for all five
+    factors as Member 4 transcribed them. Fixed `docs/PAPER_NOTES.md` (the source), the Member 4
+    brief, and the comparison table in section 07d. Left `src/lrrep/betas/svd.py` alone: its
+    `paper = {1: 0.08, ...}` is the Figure 1 VARIANCE SHARE, a different 0.08.
+  - Fixed section 7.4.4, which measured the post-publication fall against the 1974-2020 average of
+    1.90 instead of the 0.41 the strategy earned in 2000-2021. Against the right baseline the
+    post-publication figure is slightly higher, so there is no publication effect to claim.
+  - STATE.md: 20 of 21 PRs merged, 21 of 21 results, analysis complete.
+- **Next:** conclusion (09), appendix (10), code appendix, assembly. The report's critical path is
+  now Member 6's sections 07b, 07c and 08a.
+- **Blocked on:** nothing.
+- **Decisions / deviations:** none new.
+
+## 2026-11-30 (later)
+
+- **Done:**
+  - `docs/TEAM.md` is complete: the last three GitHub handles came from the repo's collaborator list
+    (@ElisabettaMelacini, @sidsince95, @SriyaNelluri). No placeholders left.
+  - Merged `main` into `m1/report-intro` after PRs #17, #19 and #21 landed, and re-checked every
+    number in report sections 2 and 3 against the updated tables: 23 of 23 still correct, none broken.
+  - Section 2 corrected where Member 4's PR #21 changed the picture. Table 2 now carries Newey-West
+    t-statistics, and factors 2 and 3 are marginally significant (+2.08, -1.99), so "economically
+    indistinguishable from zero" became a more precise sentence that matches Member 4's section 7.2.
+    Section 2's Table 8 claim is also stronger now: #21 added a 50-beta-sample spec showing the
+    t-statistic rise to 7.23 is the betas, not the sample (forecast-only on the same stocks is 4.90).
+  - `docs/STATE.md` refreshed: 19 of 21 PRs merged, 11 of 16 report sections drafted, about 85%
+    overall. Members 2 and 3 marked delivered; Member 7's section rewritten around her open PR #20.
+  - Reviewed PRs #19 and #20. #19 merged after I applied four review fixes on Elisabetta's behalf.
+    #20 has one requested change: section 7.4.4 reads the post-publication fall off the wrong
+    baseline.
+- **Next:** the alpha sentence in section 2 once #20 merges; conclusion (09) and appendix (10); the
+  code appendix; assembly.
+- **Blocked on:** nothing. Section 2's alpha sentence waits on #20.
+- **Decisions / deviations:** none new.
+
+## 2026-11-30
+
+- **Done:**
+  - Report sections 1 (cover), 2 (introduction) and 3 (objectives) drafted. The introduction states
+    the extension explicitly, as REQUIREMENTS.md demands, and summarises what we found.
+  - Every number quoted in sections 2 and 3 checked against `results/tables/` with a script: 25 of
+    25 match. The one unverifiable claim (that we reproduce Table 10) is marked with a draft note,
+    because Member 7 has not delivered it yet.
+  - Added a framing note to `docs/STATE.md`: the post-publication Sharpe (0.58 over 55 months) is
+    HIGHER than 2000-2021 (0.41), so the decay cannot be attributed to publication. It happened
+    around 2000. Members 6 and 7 need this before they write 07c, 08a and the extension slide.
+  - Cover page uses the team's own ordering (Siddhartha 5, Snehal 6), matching TEAM.md.
+- **Next:** full real run once Member 7 has delivered `table10`/`comparison`, so I am not racing her
+  for the same four files; then the alpha sentence in section 2, the code appendix, and assembly.
+- **Blocked on:** nothing of mine. Section 2's alpha sentence waits on Member 7.
+- **Files delivered to the shared folder:** none (report only).
+- **Decisions / deviations:** none new. `sample.end` stays 2024-12.
+
 ## 2026-11-29
 
 - **Done:**

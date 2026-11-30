@@ -23,7 +23,7 @@ Work at your own pace. If you need another member's file before it's ready, keep
 
 - [ ] **Day 1** `build_factor_portfolios`, `table2`, `figure4`, `monthly_slopes`, `table8` on fake data; test passes.
 - [ ] **Day 2** Cash-flow news code on fake data (`announcement_flags`, `split_returns` in `cashflow_news.py`); fake `earnings_dates` and `portfolio_weights` exist.
-- [ ] **Day 3** With real `betas_svd`: Table 2 (factors 1-10, K = 50 constraints) and Figure 4. Compare: Sharpe ≈ 0.08 for factor 1, ≈ 0.14 for factor 4.
+- [ ] **Day 3** With real `betas_svd`: Table 2 (factors 1-10, K = 50 constraints) and Figure 4. Compare: Sharpe ≈ 0.05 for factor 1, ≈ 0.14 for factor 4 (0.08 is factor 1's MEAN, not its Sharpe).
 - [ ] **Day 4** Table 8 with real `mu_hat` (main model; say which): (1) mu only, (2) mu + 5 betas, (3) mu + 50 betas. `table2_events`: Table 2 before/after each event (`lrrep.stats.summarize_events`).
 - [ ] **Day 5** Cash-flow news on real data (needs Member 6's `portfolio_weights` and Member 2's `earnings_dates`): share of the hedged return earned on announcement days vs the share of days.
 - [ ] **Day 6-7** Your 1-2 slides (Table 2: factors aren't priced; cash-flow news result); rehearsal.
