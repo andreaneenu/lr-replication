@@ -11,11 +11,14 @@ The user will say something like "I'm Member 3" or give their name.
 - If you cannot tell, ask: "Which member are you (1-7)?" Do nothing else until you know.
 
 Then read, in this order, before writing any code:
-1. `docs/members/member-<N>.md`: your role, files you own, day-by-day tasks, definition of done.
-2. `docs/CONTRACTS.md`: the exact format of every file you read or write.
-3. `docs/status/member-<N>.md`: where this member left off.
-4. `docs/PLAN.md` (goal, extension, schedule) and `docs/REQUIREMENTS.md` (what the course grades).
-5. The paper section listed in your member file. A summary is in `docs/PAPER_NOTES.md`; the
+1. `docs/STATE.md`: where the project stands TODAY. Read it first. It is more current than the
+   day-by-day checklists below (whose boxes nobody ticks) and than some status files; if they
+   disagree about what is left to do, STATE.md wins.
+2. `docs/members/member-<N>.md`: your role, files you own, day-by-day tasks, definition of done.
+3. `docs/CONTRACTS.md`: the exact format of every file you read or write.
+4. `docs/status/member-<N>.md`: where this member left off.
+5. `docs/PLAN.md` (goal, extension, schedule) and `docs/REQUIREMENTS.md` (what the course grades).
+6. The paper section listed in your member file. A summary is in `docs/PAPER_NOTES.md`; the
    PDF, if present, is in `docs/paper/` (not committed if the course forbids sharing it).
 
 Then tell the user in 3-5 lines: what you understand the next task to be, which files you will

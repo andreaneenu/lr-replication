@@ -11,12 +11,15 @@ Fake data is generated locally into `data/fake/` by `make fake`.
   crsp_monthly.parquet    Member 2
   market.parquet          Member 2
   factors_ext.parquet     Member 7
+  earnings_dates.parquet  Member 2
   betas_svd.parquet       Member 3
+  betas_svd_weekly.parquet   Member 3
   eigen.parquet           Member 3
   chars_clean.parquet     Member 5
   mu_hat.parquet          Member 5
   factor_portfolios.parquet  Member 4
   portfolios.parquet      Member 6
+  portfolio_weights.parquet  Member 6
   raw/
     chars/                Member 5: Chen-Zimmermann downloads
     factors/              Member 7: Ken French, q5, Stambaugh-Yuan downloads
