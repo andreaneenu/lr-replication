@@ -128,14 +128,6 @@ status file, the DEVIATIONS numbers in it are stale; yours are now 12, 13 and 14
 Full real run; report sections 2 and 3; cover page; conclusion; code appendix; assembly to ~15 pages
 by 12/12.
 
-### Members 5 and 6: please confirm your numbers
-
-Member 1 had you two the wrong way round in `docs/TEAM.md` and corrected it in PR #14. Sorting on
-"Sri" put Siddhartha at 6, but the team sorted on "Siddhartha", the name he signs commits with, so
-**Siddhartha is 5 and Snehal is 6**. The repo agrees: only member N edits
-`docs/status/member-N.md`, and member-5 plus `src/lrrep/forecast/` are Siddhartha's while member-6
-plus `main_portfolios.py` and `costs.py` are Snehal's. Say so if that is still wrong.
-
 ## Decisions in force
 
 1. **Sample ends 2024-12.** `config.yaml` says so and every delivered file ends there
