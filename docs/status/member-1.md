@@ -2,6 +2,28 @@
 
 Update at the end of every work session (newest entry on top). Only Member 1 edits this file.
 
+## 2026-11-30 (later)
+
+- **Done:**
+  - `docs/TEAM.md` is complete: the last three GitHub handles came from the repo's collaborator list
+    (@ElisabettaMelacini, @sidsince95, @SriyaNelluri). No placeholders left.
+  - Merged `main` into `m1/report-intro` after PRs #17, #19 and #21 landed, and re-checked every
+    number in report sections 2 and 3 against the updated tables: 23 of 23 still correct, none broken.
+  - Section 2 corrected where Member 4's PR #21 changed the picture. Table 2 now carries Newey-West
+    t-statistics, and factors 2 and 3 are marginally significant (+2.08, -1.99), so "economically
+    indistinguishable from zero" became a more precise sentence that matches Member 4's section 7.2.
+    Section 2's Table 8 claim is also stronger now: #21 added a 50-beta-sample spec showing the
+    t-statistic rise to 7.23 is the betas, not the sample (forecast-only on the same stocks is 4.90).
+  - `docs/STATE.md` refreshed: 19 of 21 PRs merged, 11 of 16 report sections drafted, about 85%
+    overall. Members 2 and 3 marked delivered; Member 7's section rewritten around her open PR #20.
+  - Reviewed PRs #19 and #20. #19 merged after I applied four review fixes on Elisabetta's behalf.
+    #20 has one requested change: section 7.4.4 reads the post-publication fall off the wrong
+    baseline.
+- **Next:** the alpha sentence in section 2 once #20 merges; conclusion (09) and appendix (10); the
+  code appendix; assembly.
+- **Blocked on:** nothing. Section 2's alpha sentence waits on #20.
+- **Decisions / deviations:** none new.
+
 ## 2026-11-30
 
 - **Done:**

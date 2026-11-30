@@ -72,11 +72,14 @@ documented simplifications. But the claim being tested is not the number 2.31. I
 common factor multiplies the Sharpe ratio instead of destroying it. Hedging raises our Sharpe by a
 factor of 2.68; in the paper, by 2.75. The mechanism reproduces almost exactly. Table 2 confirms the
 other half of the argument: the portfolios that take pure exposure to the leading factors earn
-annualised Sharpe ratios between -0.32 and 0.26, economically indistinguishable from zero, while the
-portfolio hedged against those same factors earns 1.86. Table 8 reproduces all three of the paper's
+annualised Sharpe ratios between -0.32 and 0.26. Two of the ten carry marginally significant
+Newey-West t-statistics (factor 2 at +2.1, factor 3 at -2.0, discussed in Section 7.2), but none is
+economically large, and the first factor, which drives most of the common variation, earns a Sharpe
+ratio of 0.01. Against that, the portfolio hedged against those same factors earns 1.86. Table 8 reproduces all three of the paper's
 Fama-MacBeth findings, including the counterintuitive one: adding fifty betas as controls leaves the
 slope on the return forecast essentially unchanged (0.56 to 0.52) and makes it *more* significant,
-not less (Newey-West t of 4.98 to 7.23).
+not less (Newey-West t of 4.98 to 7.23). That rise is the betas and not a change of sample: restricting
+the forecast-only regression to the same stocks the beta specifications use leaves it at t = 4.90.
 
 **On the extension, the headline is that costs, not publication, are what bite.**
 
