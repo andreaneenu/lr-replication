@@ -2,6 +2,19 @@
 
 Update at the end of every work session (newest entry on top). Only Member 7 edits this file.
 
+## 2026-11-30
+
+- **Done:** slide deck has real numbers from every other member's results (Table 6, Figure 1, Figure 7,
+  Table 2, post-publication, costs, cash-flow news, data, flow chart), 12 slides with speaker notes and
+  presenters; report section 07d drafted with real Table 6 / Figure 1 / Table 2 comparisons.
+- **Next:** with real `portfolios` and `eigen` in `LRREP_DATA_DIR`, run
+  `python -m lrrep.pipeline --stage alphas --stage comparison`; commit `table10.csv`, `table10_post.csv`,
+  `comparison.csv`, `table10_alphas.png`; fill 07d §7.4.3, 08b and deck slides 9–10; timed rehearsal.
+- **Blocked on:** nothing on the team side. The shared OneDrive folder is not synced on my machine yet,
+  so `portfolios.parquet` and `eigen.parquet` are not available locally.
+- **Files delivered to the shared folder:** see 2026-11-23 entry.
+- **Decisions / deviations:** none new.
+
 ## 2026-11-23
 
 - **Done:**
