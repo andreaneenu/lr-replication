@@ -42,6 +42,25 @@ anyone now, and nothing needs rerunning.
 - The gap to the paper is almost all after 2000 (hedged 3.47 in 1974-99, 0.41 in 2000-21).
   DEVIATIONS row 15 records it. With OLS forecasts the hedged Sharpe is 2.65.
 
+## One finding to get the right way round
+
+**The decay is real, but it is not a publication effect, and the slide must not say it is.**
+
+| period | hedged Sharpe | N months |
+| --- | --- | --- |
+| 1974-1999 | 3.47 | 312 |
+| 2000-2021 | **0.41** | 264 |
+| after publication (2020-06 on) | **0.58** | 55 |
+
+The post-publication Sharpe is *higher* than what the strategy earned in the twenty years before the
+paper existed. So "publication killed the anomaly" is not supportable, and presenting 1.86 falling to
+0.58 as a publication effect invites the question "compared to what?", whose answer undercuts the
+claim. The decay happened around 2000, two decades early.
+
+The honest version is a better result: the anomaly had already decayed long before the paper, and
+publication is not visibly associated with any further decline. This matters for report section 07c
+(Member 6), section 08a (Member 6) and the extension slide (Member 7).
+
 ## What is missing
 
 | File | Owner | Note |

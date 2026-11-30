@@ -2,6 +2,24 @@
 
 Update at the end of every work session (newest entry on top). Only Member 1 edits this file.
 
+## 2026-11-30
+
+- **Done:**
+  - Report sections 1 (cover), 2 (introduction) and 3 (objectives) drafted. The introduction states
+    the extension explicitly, as REQUIREMENTS.md demands, and summarises what we found.
+  - Every number quoted in sections 2 and 3 checked against `results/tables/` with a script: 25 of
+    25 match. The one unverifiable claim (that we reproduce Table 10) is marked with a draft note,
+    because Member 7 has not delivered it yet.
+  - Added a framing note to `docs/STATE.md`: the post-publication Sharpe (0.58 over 55 months) is
+    HIGHER than 2000-2021 (0.41), so the decay cannot be attributed to publication. It happened
+    around 2000. Members 6 and 7 need this before they write 07c, 08a and the extension slide.
+  - Cover page uses the team's own ordering (Siddhartha 5, Snehal 6), matching TEAM.md.
+- **Next:** full real run once Member 7 has delivered `table10`/`comparison`, so I am not racing her
+  for the same four files; then the alpha sentence in section 2, the code appendix, and assembly.
+- **Blocked on:** nothing of mine. Section 2's alpha sentence waits on Member 7.
+- **Files delivered to the shared folder:** none (report only).
+- **Decisions / deviations:** none new. `sample.end` stays 2024-12.
+
 ## 2026-11-29
 
 - **Done:**
