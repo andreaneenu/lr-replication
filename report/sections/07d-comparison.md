@@ -71,7 +71,8 @@ does not line up with this paper's publication. The hedged Sharpe ratio is 3.47 
 the two decades that preceded it. Measuring the fall against the whole 1974-2020 average of 1.90 would
 overstate it, because that average is dominated by the strong pre-2000 years. Whatever caused the
 decline was in place long before the paper was public, so we report it as decay rather than as a
-publication effect. The unhedged portfolio earns nothing after 2020 (Section 7c). The concentration of returns around earnings
-announcements (2.8 times an even spread, Section 8c) is in line with Engelberg, McLean and Pontiff (2018),
-who find that anomaly returns cluster on news days, which fits mispricing corrected when cash-flow news
-arrives better than compensation for risk.
+publication effect. The unhedged portfolio earns nothing after 2020 (Section 7c).
+
+The concentration of returns around earnings announcements (2.8 times an even spread, Section 8c) is
+in line with Engelberg, McLean and Pontiff (2018), who find that anomaly returns cluster on news days,
+which fits mispricing corrected when cash-flow news arrives better than compensation for risk.
