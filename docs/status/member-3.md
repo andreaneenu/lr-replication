@@ -2,6 +2,14 @@
 
 Update at the end of every work session (newest entry on top). Only Member 3 edits this file.
 
+## 2026-11-30
+
+- **Done:** report sections drafted from real results: 6.1 (SVD betas method, `06-strategy.md`),
+  7.1 (Figure 1 and the variance-share surprise, top of `07a-results-factors.md`), 8d.1 (weekly-return
+  betas, `08d-robustness-frequency.md`; 8d.2 left for Member 6). Slide 5 text drafted for Member 7.
+- **Next:** finalize the literature review (check citations), Figure 1 slide rehearsal; optional Figure 3.
+- **Blocked on:** nothing.
+
 ## 2026-11-29
 
 - **Done:** reran on the 1965-2024 CRSP files to match `sample.end` (2024-12) and Member 5's `mu_hat`.

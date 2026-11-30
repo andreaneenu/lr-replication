@@ -2,6 +2,47 @@
 
 _Owner: Member 3, 4. Draft by day 6; final by 12/12._
 
+## 7.1 How much do the latent factors explain? (Figure 1) — Member 3
+
+![Figure 1](../results/figures/figure1.png)
+
+Figure 1 averages, over the 576 months from 1974 to 2021, the cumulative share of daily return
+variance explained by the first *k* factors from Section 6.1.
+
+| k | 1 | 5 | 10 | 50 | 100 |
+| --- | --- | --- | --- | --- | --- |
+| Ours (%) | 21.7 | 28.8 | 33.0 | 54.3 | 72.2 |
+| Paper (%, read off its Figure 1) | ≈ 8 | ≈ 10 | | ≈ 47 | ≈ 67 |
+
+**The main point replicates.** The cross-section of individual stock returns is high-dimensional: we
+need 41 factors to explain half the variance, the paper about 50, and 100 factors still leave over a
+quarter unexplained. A test of the APT therefore has to hedge dozens of factors, not the three to six
+of standard factor models. That is why the main hedged portfolio neutralizes 50.
+
+**Surprise: our first factor is much stronger.** It explains 22% of variance on average, against about
+8% in the paper. We checked that this is not an error:
+
+- It is not the risk-free rate: raw and excess returns give identical shares.
+- It matches a direct measure. Regressing each stock on the equal-weighted average of the stocks gives
+  an average R² of 9.2% for the window ending 1985-12 and 28.7% for 2015-12, against first-factor shares
+  of 9.8% and 27.7%. So our first factor is as strong as the stocks' actual co-movement.
+- It depends on the universe. Repeating the SVD on every stock with enough data, without the NYSE
+  20th-percentile size filter, drops the first-factor share to 4.9% in 1985 (k = 10: 12.3%; k = 50:
+  37.1%), close to the paper. Small stocks carry far more idiosyncratic noise, which lowers the share
+  any common factor can explain.
+
+So the paper's Figure 1 looks like it was computed on a broader universe than its caption (which
+says stocks below the NYSE 20th percentile are omitted) describes. This does not affect the hedged
+portfolio, which uses betas from our filtered universe throughout.
+
+**The factors matter more after 2000.** The first factor's share averages 14.0% in 1974-1999 and 30.8%
+in 2000-2021, and the first ten factors' share rises from 23.1% to 44.7%. It peaks in crises: 26% in the
+year to 1987-12, 46% to 2008-12 and 44% to 2020-04. The paper's Figure 3 shows the same pattern at a
+lower level. This bears on the post-2000 drop in the hedged portfolio's Sharpe ratio (Section 7b):
+the hedged portfolio's volatility barely moves (1.32% to 1.41% a month), even though far more of each
+stock's risk is common after 2000. The hedge keeps working; it is the average return that falls (1.33%
+to 0.17% a month), which points to weaker predictability rather than a failing hedge.
+
 ## 7.2 Are the latent factors priced? (Table 2, Figure 4) — Member 4
 
 Each month we form zero-cost pure-play portfolios that carry a beta of one on latent factor *k* and
