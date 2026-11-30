@@ -19,9 +19,19 @@ Update at the end of every work session (newest entry on top). Only Member 1 edi
     `cashflow_news`, `figure1`, `figure4` and more with synthetic numbers; `make test` did the same
     to `table10`, `table10_post` and `comparison`. Fake runs and tests now write to `results/fake/`
     (gitignored). No member module changed.
-- **Next:** renumber the duplicate DEVIATIONS rows 10/11; add a deviation row for the formation
-  panel requiring `exret` at t+1 (my spec, `docs/members/member-6.md` line 34); full real run; draft
-  report sections 2 and 3.
+  - `docs/DEVIATIONS.md` renumbered and sorted: Members 4 and 5 had both claimed rows 10 and 11.
+    Member 5 keeps 10-11 (their status file cites those numbers); Member 4's 10/11/12 became
+    12/13/14 and Member 6's 13 became 15. Rows 1-9 are untouched, so the two references in the
+    report (section 08b "row 8", section 08c "deviation #9") still point at the right rows.
+    **Member 4's status file now cites stale numbers** (it already did) -- they should refresh it.
+  - New deviation row 16, and it is mine, not Member 6's: `formation_panel` requires a non-missing
+    `exret` at t+1, so a stock in its final CRSP month is never held. That is what
+    `docs/members/member-6.md` line 34 told Member 6 to build. Measured on the real panel rather
+    than left as a worry: 830 of 1,160,408 candidate stock-months dropped (0.072%), per-month mean
+    0.069%, max 0.434% (1998-12), 209 of 611 months drop none. Too small to explain any of the gap
+    to the paper's Sharpe.
+- **Next:** full real run (it also produces Member 7's four missing outputs); draft report
+  sections 2 and 3.
 - **Blocked on:** nothing. Member 7's `table10`, `table10_post`, `comparison` and `table10_alphas.png`
   are the last missing outputs; every input they need is in the shared folder.
 - **Files delivered to the shared folder:** none (integration only).
