@@ -37,7 +37,11 @@ MEAN row and a SHARPE row, and the first PC's MEAN is 0.08. An earlier version o
 ## Section 2.4: return forecasts (Member 5)
 
 E[r_{i,t+1} | c_{i,t}] = f(c_{i,t}). Random forest, 500 trees, max depth 5, 60-month rolling training
-window; LASSO and OLS as checks. Characteristics: 207 from Chen & Zimmermann (2022). Within each window,
+window; LASSO and OLS as checks. Characteristics: the 62 Freyberger-Neuhierl-Weber characteristics of the paper's Appendix A.1
+(Member 5 read the appendix while building that stage; DEVIATIONS row 2). An earlier version of
+this note said "207 from Chen & Zimmermann (2022)", which was wrong twice over: 207 is the page
+range of the Chen-Zimmermann article, not a count, and Chen-Zimmermann is the set WE use, not the
+paper's. Within each window,
 drop features >10% missing, fill with the monthly cross-sectional median.
 
 ## Section 2.5: pure-play portfolios (Members 1, 4, 6)
