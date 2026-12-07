@@ -32,7 +32,7 @@ Recorded in [DEVIATIONS.md](DEVIATIONS.md) for the report.
 
 | Area | Paper | Ours | Why defensible |
 | --- | --- | --- | --- |
-| Return forecasts | Random forest retrained monthly, 207 characteristics | Retrain yearly; characteristics with good coverage (~50-100) | Same model and out-of-sample logic, ~12x less compute |
+| Return forecasts | Random forest retrained monthly, the paper's own characteristic set (DEVIATIONS row 2) | Retrain yearly; characteristics with good coverage (~50-100) | Same model and out-of-sample logic, ~12x less compute |
 | Beta forecasts | Lag regressions to forecast betas | Hedge with last month's SVD betas | Same 50-factor space hedged |
 | Betas hedged | 50 SVD + 5 characteristic betas | 50 SVD betas | Core APT test is the latent factors |
 | Outputs | Tables 1-11, Figures 1-10 | Figure 1, Tables 2, 6, 8, 10, Figures 6-9, plus robustness and extension tables | Covers the argument and the guideline |
