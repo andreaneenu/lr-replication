@@ -82,8 +82,37 @@ Quarterly earnings-announcement dates are obtained from Compustat. Because direc
 
 ## 5.6 Characteristics
 
-_Owner: Member 5. To be filled in._ This subsection covers the Chen-Zimmermann signed predictors used
-to forecast returns: which signals qualify under the coverage rule, how they are standardized, and
-how coverage changes over time. The numbers are in `results/tables/summary_chars.csv` and
-`results/tables/summary_chars_coverage.csv`, and the construction choices are deviations 2, 10 and 11
-in Appendix A.
+The return forecasts of Section 6 are built from the Chen-Zimmermann open-source signed predictors
+(October 2026 release), supplemented with Size and short-term reversal rebuilt from `crsp_monthly`
+because they are not in the public file. The signals are already lagged at source, so a value dated
+month *t* is known at the end of *t*.
+
+**Which signals enter.** We apply the paper's coverage rule rather than a fixed list: a signal is
+admitted to a training window only if it is at least 90% non-missing across that window's sixty
+months. That admits between 55 and 115 signals depending on the window, and 115 qualify at some
+point in the sample. The rule is applied per window rather than once globally, so a signal that only
+becomes well populated in the 1990s contributes from then on instead of being dropped outright.
+
+**Standardization.** Within each month every admitted signal is ranked across stocks and mapped to
+the interval [-1, 1]; missing values are set to 0, the median rank. Ranking rather than
+standardizing by standard deviations makes the forecasts insensitive to outliers in the raw signals,
+which matters for the linear models and is irrelevant to the random forest.
+
+**Coverage over time.** Signal availability improves markedly across the sample. The average share
+of qualifying signals present for a stock in a given month rises from 46% in the late 1960s to 72%
+in the 2010s:
+
+| Decade | 1960s | 1970s | 1980s | 1990s | 2000s | 2010s | 2020s |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Share of signals present | 46% | 54% | 62% | 64% | 70% | 72% | 69% |
+
+Coverage for ten well-known predictors, over the full sample, gives a sense of the spread:
+
+| Signal | Size | IdioVol3F | Mom12m | ShareIss1Y | AssetGrowth | Accruals | BM | EP | GP | OperProf |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Coverage | 1.00 | 1.00 | 0.95 | 0.92 | 0.86 | 0.85 | 0.80 | 0.79 | 0.76 | 0.63 |
+
+Two of these, gross profitability and operating profitability, never reach the 90% threshold in any
+window and so never enter the forecasts. Full per-signal statistics are in
+`results/tables/summary_chars.csv` and `summary_chars_coverage.csv`; the construction choices are
+deviations 2, 10 and 11 in Appendix A.
