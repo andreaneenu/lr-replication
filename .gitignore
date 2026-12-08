@@ -35,3 +35,4 @@ report/*.log
 report/*.out
 report/*.toc
 report/*.synctex.gz
+report/lr-replication-code.zip
