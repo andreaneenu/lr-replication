@@ -28,3 +28,10 @@ report/appendix_code.md
 
 # results from fake-data runs (never committed; real results live in results/)
 results/fake/
+
+# LaTeX build artefacts (report.pdf IS committed: it is the submission)
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.synctex.gz
