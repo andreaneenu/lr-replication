@@ -23,7 +23,7 @@ Sri Rama Siddhartha Palavajjhala \and Snehal Sinha \and Sriya Nelluri}
 
 \begin{document}
 
-% ---- cover page ----
+% cover page
 \begin{titlepage}
 \centering
 \vspace*{4cm}
@@ -90,7 +90,7 @@ behave like compensation for risk or like mispricing being corrected?
 
 \paragraph{What we find.} The replication succeeds on the argument and runs low on the level. Our
 market Sharpe ratio matches the paper's to two decimals, which tells us the universe and the return
-timing are right. Our hedged portfolio earns 1.86 against their 2.31 --- but hedging multiplies our
+timing are right. Our hedged portfolio earns 1.86 against their 2.31, but hedging multiplies our
 Sharpe ratio by 2.68 where it multiplies theirs by 2.75, so the mechanism being tested reproduces
 almost exactly. Exposure to the fifty factors earns nothing, as in the paper, and no standard factor
 model explains the hedged return: its alpha is 0.71\%--0.83\% a month against the CAPM, the
@@ -226,8 +226,8 @@ at the time.
 
 \textbf{Latent factor betas.} At each month-end $t$ we take the trailing 252 daily returns for every
 eligible stock, winsorise and demean, and take the singular value decomposition of the resulting
-matrix. This gives each stock a loading on each of 100 latent factors --- statistical directions of
-co-movement, not named styles --- re-estimated every month. A stock needs at least 240 of 252 days;
+matrix. This gives each stock a loading on each of 100 latent factors (statistical directions of
+co-movement, not named styles), re-estimated every month. A stock needs at least 240 of 252 days;
 missing days are set to zero after demeaning.
 
 \textbf{Return forecasts.} We forecast each stock's month-$t{+}1$ excess return from its
@@ -340,7 +340,7 @@ Beta-neutral, hedged ($K=50$) & 0.795 & 1.48 & \textbf{1.86} & \textbf{7.52} & 2
 That direction is the finding. Hedging is subtractive, so a reader should expect a constrained
 portfolio to do worse. It nearly triples the Sharpe ratio instead, which can only happen if the
 return forecast carries information orthogonal to all fifty factors. Our level is below the paper's,
-but the multiplier --- 2.68 against their 2.75 --- is what the theory is about, and it agrees to
+but the multiplier, 2.68 against their 2.75, is what the theory is about, and it agrees to
 within 3\%.
 
 The gain is immediate and then flat. Hedging five factors already takes the forest-based Sharpe ratio
@@ -351,7 +351,7 @@ constraining against noise costs forecast exposure. With OLS forecasts the hedge
 hedge.
 
 Figure~\ref{fig:cum} shows what hedging does to risk. Over 1974--2021 one dollar grows to \$27.6 in
-the market, \$128.1 unhedged and \$90.0 hedged --- but the hedged path is far smoother. Its worst
+the market, \$128.1 unhedged and \$90.0 hedged, but the hedged path is far smoother. Its worst
 month is $-5.2\%$ and its deepest drawdown $-12.9\%$, against $-23.2\%$ and $-54.2\%$ for the market.
 The 1987, 2000--02, 2008 and 2020 crashes are common-factor events, and removing exposure to the
 factors removes almost all of the catastrophic risk while leaving the return.
@@ -405,7 +405,7 @@ separates the two: giving our portfolio the paper's volatility while keeping our
 raises it to 2.18, closing 0.32. Roughly three-quarters of the gap is the return we fail to
 forecast, not risk we fail to hedge. The simplifications in how we hedge (D3, D4) cost us little;
 the simplifications in how we forecast (D1, D2) cost us most of the difference. Consistent with
-this, OLS forecasts --- the same hedge, a different model --- give a hedged Sharpe ratio of 2.65,
+this, OLS forecasts (the same hedge, a different model) give a hedged Sharpe ratio of 2.65,
 above the paper's.
 
 \textbf{The gap is not a level shift.} We beat the paper before 2000 (3.47 against 2.32) and trail
@@ -425,7 +425,7 @@ read the CRSP--Compustat Merged table. All were decided before we saw the result
 If the hedged return were a known anomaly in disguise, controlling for standard factor models would
 remove it. Table~\ref{tab:alphas} shows it does not: the hedged alpha is 0.71\%--0.83\% a month under
 every model, within about 0.1 of the paper's in each case, and the adjusted $R^2$ never exceeds 0.09.
-This is what hedging fifty latent factors implies --- the traded factors are themselves combinations
+This is what hedging fifty latent factors implies: the traded factors are themselves combinations
 of common variation already removed. Momentum is the only standard factor with a significant loading
 on both books (0.60 unhedged and 0.10 hedged, against the paper's 0.58 and 0.07).
 
@@ -442,7 +442,7 @@ on both books (0.60 unhedged and 0.10 hedged, against the paper's 0.58 and 0.07)
 Model & Paper & Ours & Paper & Ours \\
 \midrule
 CAPM            & 1.24 (7.25) & 1.10 (5.42) & 0.92 (14.09) & 0.82 (7.63) \\
-FF3             & ---         & 1.20 (5.83) & ---          & 0.83 (7.55) \\
+FF3             & n/a         & 1.20 (5.83) & n/a          & 0.83 (7.55) \\
 FF5 + momentum  & 0.57 (3.51) & 0.86 (4.91) & 0.82 (13.04) & 0.77 (6.98) \\
 $q^5$           & 0.38 (1.72) & 0.76 (3.39) & 0.72 (10.18) & 0.71 (6.30) \\
 Stambaugh--Yuan & 0.33 (1.54) & 0.71 (3.24) & 0.84 (12.36) & 0.83 (7.06) \\
@@ -481,7 +481,7 @@ universe than its caption states.
 
 The third is that OLS beats the random forest. With OLS forecasts the hedged Sharpe ratio is 2.65,
 above the paper's 2.31, while the forest gives 1.86. We report the forest as the main model because
-the paper does, and switching after seeing the results would be a choice made on the outcome --- but
+the paper does, and switching after seeing the results would be a choice made on the outcome, but
 it means our shortfall against the paper lies in the forecasting step, not in the hedge.
 
 \section{Robustness checks}
@@ -516,7 +516,7 @@ After publication               &  55 & 0.86 & $-$0.02 & 0.58 \\
 The four splits are nested and are telling one story, not four: each later window simply starts
 further past 2000. The after-GFC window gives 0.38, \emph{worse} than the post-publication window
 beginning twelve years later, which is not what four independent event effects would look like. The
-underlying pattern is the subperiod break --- hedged Sharpe 3.47 in 1974--1999 against 0.41 in
+underlying pattern is the subperiod break: hedged Sharpe 3.47 in 1974--1999 against 0.41 in
 2000--2021. Across all four splits the hedged portfolio's monthly volatility stays between 1.35\% and
 1.49\%: the hedge keeps working in every regime, and what falls is the mean.
 
@@ -584,7 +584,7 @@ it should arrive when firm-specific information does. We split every daily retur
 month into days within one trading day of an earnings announcement and all other days.
 
 Announcement days are 3.3\% of the trading days we hold and deliver 9.3\% of the hedged portfolio's
-total return --- a concentration of 2.8 times, with a Newey--West $t$-statistic of 5.15 on the
+total return, a concentration of 2.8 times, with a Newey--West $t$-statistic of 5.15 on the
 announcement-day component alone. The unhedged book is slightly less concentrated, at 2.6 times. This
 favours mispricing corrected by cash-flow news over a smoothly accruing risk premium.
 
@@ -600,8 +600,8 @@ hedged against the fifty largest latent factors earns an annualised Sharpe ratio
 market's 0.52, where the APT predicts approximately zero, while exposure to those same factors earns
 nothing. The mechanism replicates more precisely than the magnitude: our market Sharpe ratio matches
 the paper's exactly and our hedging multiplier agrees to within 3\%, so our lower level is a property
-of the forecasting step, not the hedge. Most of the violation is historical --- 3.47 before 2000
-against 0.41 after --- and across every event split the hedge keeps working while the mean falls, so
+of the forecasting step, not the hedge. Most of the violation is historical (3.47 before 2000
+against 0.41 after), and across every event split the hedge keeps working while the mean falls, so
 what has decayed is the predictive content of characteristics. Finally, the return behaves like
 mispricing: it arrives with news and it is bounded by frictions.
 
@@ -628,8 +628,8 @@ rejection of no-arbitrage pricing.
 \paragraph{What we cannot settle.} We cannot distinguish mispricing from a risk factor nobody has
 named. This is the joint hypothesis problem, and no quantity of data resolves it. Hedging fifty
 empirically extracted factors rather than three named ones makes the missing-factor explanation
-expensive --- such a factor would have to be priced while barely contributing to common variation, a
-strange kind of systematic risk --- but it does not eliminate it. Our announcement-day evidence tilts
+expensive, since such a factor would have to be priced while barely contributing to common
+variation, a strange kind of systematic risk. But it does not eliminate it. Our announcement-day evidence tilts
 the reading toward mispricing; it does not close the question.
 
 \begin{thebibliography}{99}
@@ -701,14 +701,37 @@ specification, found on review and measured rather than removed; the second is a
 to use the more conservative standard errors throughout. D11 is the only one we regard as
 unresolved, in that better data would change the number rather than merely restate it.
 
-\section{Additional output}
+\section{Supporting output not reproduced in the text}
 
-\begin{sloppypar}
-The following are produced by the pipeline and referenced above but not reproduced here:
-\texttt{table2\_events}, \texttt{table6\_events}, \texttt{table6\_weekly}, \texttt{table8},
-\texttt{table10}, \texttt{table10\_post}, \texttt{comparison}, \texttt{costs},
-\texttt{summary\_chars}, \texttt{forecast\_quality}, and figures 4, 6, 8 and 9.
-\end{sloppypar}
+Several results are cited above but not printed, because the report is held to roughly fifteen
+pages and each would need a full table. They are not omitted: every one is in the attached archive
+under \texttt{results/}, as the CSV or PNG the pipeline wrote, and each is the direct source of a
+number quoted in the section named below.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{3.6cm}p{8.6cm}p{1.6cm}}
+\toprule
+File in \texttt{results/} & What it holds & Cited in \\
+\midrule
+\texttt{table6\_events.csv} & Three portfolios under all four event splits & \S7.1, \S7.2 \\
+\texttt{table2\_events.csv} & Factor-exposure portfolios under the same splits & \S7.1 \\
+\texttt{table8.csv} & Fama--MacBeth, three models by three specifications & \S6.6 \\
+\texttt{table10.csv} & Alphas and all loadings, five models, both portfolios & \S6.5 \\
+\texttt{table10\_post.csv} & The same regressions after publication & \S7.2 \\
+\texttt{costs.csv} & Turnover and net returns at 0 to 50 bp, four books & \S7.3 \\
+\texttt{table6\_weekly.csv} & Weekly-beta and quarterly-rebalanced variants & \S7.4 \\
+\texttt{comparison.csv} & Each headline number of the paper beside ours & \S6.4 \\
+\texttt{report\_stats.csv} & Statistics quoted in the prose and held nowhere else: $t$-statistics on the means, growth of a dollar, worst months, drawdowns, Sharpe against $K$ & \S6.3 \\
+\texttt{forecast\_quality.csv} & $R^2$ and decile spreads, all three models & \S5 \\
+\texttt{summary\_chars.csv} & Coverage and distribution of each characteristic & \S4 \\
+\texttt{figure4.png} & Cumulative returns of the factor-exposure portfolios & \S6.2 \\
+\texttt{figure6.png} & Sharpe ratio against the number of factors hedged & \S6.3 \\
+\texttt{figure8/9.png} & Cumulative returns split at 2000 & \S6.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Code}
 
@@ -723,8 +746,8 @@ lrrep.pipeline --all --fake} exercises all fourteen stages on synthetic input, w
 code runs and the file contracts hold; those numbers are never reported, and synthetic runs write to
 a separate directory so they cannot overwrite real output.
 
-Every setting that affects a result --- sample windows, estimation windows, the number of factors
-hedged, the trading-cost grid, the event dates, the random seed --- is read from
+Every setting that affects a result (sample windows, estimation windows, the number of factors
+hedged, the trading-cost grid, the event dates, the random seed) is read from
 \texttt{config.yaml} and is not hard-coded anywhere. Timing is enforced rather than assumed: each
 predictive stage carries a test that rebuilds its month-$t$ output from data truncated at $t$ and
 requires the two to be identical.
