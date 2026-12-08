@@ -177,7 +177,8 @@ percentile of NYSE market capitalisation, recomputed every month.
 
 The monthly file holds 4{,}671{,}509 stock-months across 38{,}153 securities, of which 1{,}349{,}751
 are in the eligible universe; the daily file holds 47{,}897{,}659 stock-days. The universe averages
-1{,}875 stocks a month, ranging from 1{,}056 to 3{,}197. We use two sample periods throughout:
+1{,}875 stocks a month, ranging from 1{,}056 to 3{,}197, and Table~\ref{tab:summary} describes it by
+decade. We use two sample periods throughout:
 \textbf{1974--2021} for the replication, matching the paper exactly (576 months), and
 \textbf{1974--2024} for the extension, the latest month for which we have both CRSP and
 characteristics.
@@ -218,7 +219,8 @@ Section~\ref{sec:news} a lower bound rather than an estimate (Appendix~A, deviat
 
 \section{Empirical strategy}
 
-The pipeline has four steps, each using only information available at the time.
+The pipeline has four steps, shown in Figure~\ref{fig:flow}, each using only information available
+at the time.
 
 \textbf{Latent factor betas.} At each month-end $t$ we take the trailing 252 daily returns for every
 eligible stock, winsorise and demean, and take the singular value decomposition of the resulting
