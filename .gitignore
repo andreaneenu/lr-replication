@@ -31,3 +31,11 @@ results/fake/
 results/sample/
 
 # python -m lrrep.sample builds its synthetic data in data/sample/ (covered by data/* above)
+
+# LaTeX build artefacts (report.pdf IS committed: it is the submission)
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.synctex.gz
+report/lr-replication-code.zip

@@ -70,6 +70,21 @@ The honest version is a better result: the anomaly had already decayed long befo
 publication is not visibly associated with any further decline. This matters for report section 07c
 (Member 6), section 08a (Member 6) and the extension slide (Member 7).
 
+## The paper's own numbers are now verified
+
+Every value we attribute to Lopez-Lira and Roussanov has been checked against the PDF itself
+(SSRN 3628120), not against anyone's notes. All of them are correct as transcribed:
+
+| Paper table | Page | Checked |
+| --- | --- | --- |
+| Table 2 | 48 | Means, t-statistics, standard deviations and Sharpe ratios for factors 1-5. Confirms factor 1's Sharpe is **0.05**, not 0.08 |
+| Table 6 | 52 | All three portfolios in all three panels, 27 values |
+| Table 10 | 56 | CAPM and FF5+momentum alphas, t-statistics, loadings and adjusted R-squared |
+| Table 11 | 57 | q5 and Stambaugh-Yuan alphas and t-statistics, and the 516-month SY sample |
+
+This closes the risk that sat behind the two transcription errors we found earlier. Nothing further
+needs re-checking against the paper.
+
 ## What is missing
 
 | File | Owner | Note |

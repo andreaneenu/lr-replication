@@ -29,6 +29,7 @@ STAGES: list[tuple[str, str, int]] = [
     ("fama_macbeth", "lrrep.tests_ap.fama_macbeth", 4),
     ("alphas", "lrrep.tests_ap.alphas", 7),
     ("comparison", "lrrep.report.comparison", 7),
+    ("report_stats", "lrrep.report.report_stats", 1),
     ("code_appendix", "lrrep.report.code_appendix", 1),
 ]
 

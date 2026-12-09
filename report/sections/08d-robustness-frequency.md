@@ -39,6 +39,33 @@ is smaller than the extra estimation noise in weekly data.
 The conclusion survives either way. With weekly betas the hedged Sharpe ratio is 1.68, still more than
 twice the unhedged long-short portfolio (0.69) and three times the market (0.52).
 
-## 8d.2 Quarterly rebalancing — Member 6
+## 8d.2 Quarterly rebalancing - Member 6
 
-_TODO Member 6._
+Our portfolios are rebuilt every month. Monthly rebalancing is the paper's choice and it is what the
+forecasts are designed for, but it is also what makes the strategy expensive (Section 7.9), and a
+result that only exists at monthly frequency would be a fragile one. We therefore rebuild both books
+at calendar quarter-ends instead and hold them buy-and-hold for three months, so that two months in
+three are spent holding forecasts that are already stale.
+
+| Annualized Sharpe ratio | Hedged, monthly | Hedged, quarterly | Unhedged, monthly | Unhedged, quarterly |
+| --- | --- | --- | --- | --- |
+| 1974-2021 | 1.86 | **1.14** | 0.69 | 0.34 |
+| 1974-1999 | 3.47 | 1.95 | 1.86 | 1.13 |
+| 2000-2021 | 0.41 | 0.21 | 0.05 | -0.20 |
+
+**The result survives at a third of the trading frequency.** The hedged portfolio keeps a Sharpe
+ratio of 1.14 over the replication sample, more than double the market's 0.52, and it stays above
+the unhedged monthly book. The ordering of the three portfolios is unchanged in every subperiod. So
+the finding is not an artifact of rebalancing monthly.
+
+**What is lost is return, not risk control.** Quarterly rebalancing cuts the hedged portfolio's mean
+from 0.795% to 0.474% a month while its standard deviation barely moves, 1.48% to 1.44%. The beta
+constraints still bind: a book formed in March is still close to factor-neutral in May, because the
+estimated factor structure moves slowly. What decays over the quarter is the forecast.
+
+**After costs the ranking reverses.** Quarterly rebalancing cuts monthly turnover from 1.045 to
+0.417, a reduction of 60%, and pushes the break-even trading cost from 36.5 to 57.0 basis points.
+Combined with the cost schedule of Section 7.9, the quarterly book is worse gross and better net
+once costs exceed roughly 20 basis points: at 25 bp it earns a Sharpe ratio of 0.65 against the
+monthly book's 0.57. An investor facing realistic frictions should trade this strategy quarterly,
+which is a practical conclusion the paper's frictionless setting cannot reach.

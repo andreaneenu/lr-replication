@@ -1,0 +1,759 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.4em}
+\graphicspath{{../results/figures/}{results/figures/}}
+
+\title{\textbf{Do Common Factors Really Explain the Cross-Section of Stock Returns?}\\[0.4em]
+\large A Replication of Lopez-Lira and Roussanov (2023), Extended to Publication,\\
+Trading Costs and Earnings News}
+
+% Alphabetical by the name each author goes by, which is why Siddhartha precedes Snehal.
+\author{%
+Andrea Neenu Jose \and Elisabetta Melacini \and Eshrit Saroop Tiwary \and Naveen Kumar Singh \and
+Sri Rama Siddhartha Palavajjhala \and Snehal Sinha \and Sriya Nelluri}
+
+\date{MGT 6078 \\ December 15, 2026}
+
+\begin{document}
+
+% cover page
+\begin{titlepage}
+\centering
+\vspace*{4cm}
+{\LARGE\bfseries Do Common Factors Really Explain\\[0.3em] the Cross-Section of Stock Returns?\par}
+\vspace{1em}
+{\large A Replication of Lopez-Lira and Roussanov (2023), Extended to\\
+Publication, Trading Costs and Earnings News\par}
+\vspace{3cm}
+{\large
+Andrea Neenu Jose \\[0.3em]
+Elisabetta Melacini \\[0.3em]
+Eshrit Saroop Tiwary \\[0.3em]
+Naveen Kumar Singh \\[0.3em]
+Sri Rama Siddhartha Palavajjhala \\[0.3em]
+Snehal Sinha \\[0.3em]
+Sriya Nelluri \par}
+\vfill
+{\large MGT 6078 \\[0.4em] December 15, 2026\par}
+\end{titlepage}
+
+\begin{abstract}
+\noindent The Arbitrage Pricing Theory predicts that a diversified portfolio hedged against every
+common factor earns approximately nothing. Lopez-Lira and Roussanov (2023) show that it does not. We
+rebuild their test independently, on our own code and a different characteristic set, over
+1974--2021. A zero-cost portfolio neutral to the fifty largest latent factors earns an annualized
+Sharpe ratio of 1.86 against the market's 0.52, with a Newey--West $t$-statistic of 7.52, while pure
+exposure to those same factors earns nothing. We obtain a lower level than the paper's 2.31, but
+hedging multiplies our Sharpe ratio by 2.68 against their 2.75: the mechanism replicates closely
+even where the magnitude does not. We then extend the test in three directions the paper does not.
+The strategy breaks even at 36.5 basis points of one-way trading cost, so it is implementable by an
+institution and not by a retail investor. It earns 9.3\% of its return on the 3.3\% of trading days
+around earnings announcements, which favours mispricing corrected by news over a risk premium. And
+it had already decayed before the paper was public: the hedged Sharpe ratio is 3.47 before 2000,
+0.41 over 2000--2021, and 0.58 in the 55 months since publication. The violation of no-arbitrage is
+real, robust in sign across every subperiod we examine, and considerably smaller and more fragile
+than its gross Sharpe ratio suggests.
+\end{abstract}
+
+\section{Introductory comments}
+
+The Arbitrage Pricing Theory (Ross, 1976) makes one sharp prediction: investors are compensated for
+bearing common, undiversifiable risk and for nothing else. Idiosyncratic risk earns no premium
+because it can be diversified away at no cost. The prediction has a testable corollary. Build a
+well-diversified portfolio and set its exposure to every common factor to zero. It now bears neither
+kind of risk, so it must earn approximately zero: if it earned more, the position could be levered
+without limit, and that is precisely the arbitrage the theory assumes away.
+
+Testing the corollary honestly is harder than it sounds, because ``every common factor'' is not the
+three or five factors of a standard model. If the true factor structure is high-dimensional, a
+portfolio that looks neutral in a Fama--French sense may simply be loaded on a factor nobody put in
+the regression. Lopez-Lira and Roussanov (2023) take the prediction at face value. They estimate the
+latent factor structure directly from the singular value decomposition of a year of daily returns,
+forecast returns from firm characteristics using machine learning, and construct a portfolio that is
+zero-cost, tilted toward the forecast, and exactly neutral to the fifty leading latent factors. Under
+the APT it should earn nothing. It earns a Sharpe ratio of 2.31 against the market's 0.52.
+
+This paper does two things. First, we replicate: we rebuild the pipeline end to end from CRSP,
+Compustat and the Chen--Zimmermann open-source characteristics, on independently written code, for
+the paper's 1974--2021 sample. Second, and this is our contribution, we ask whether the result
+survives contact with the world the paper abstracts from. Its sample stops in 2021 and its
+portfolios are frictionless, so we extend the sample through December 2024 and ask three questions
+it does not: does the result survive publication, does it survive trading costs, and does the return
+behave like compensation for risk or like mispricing being corrected?
+
+\paragraph{What we find.} The replication succeeds on the argument and runs low on the level. Our
+market Sharpe ratio matches the paper's to two decimals, which tells us the universe and the return
+timing are right. Our hedged portfolio earns 1.86 against their 2.31, but hedging multiplies our
+Sharpe ratio by 2.68 where it multiplies theirs by 2.75, so the mechanism being tested reproduces
+almost exactly. Exposure to the fifty factors earns nothing, as in the paper, and no standard factor
+model explains the hedged return: its alpha is 0.71\%--0.83\% a month against the CAPM, the
+Fama--French three- and five-factor models, $q^5$ and Stambaugh--Yuan, with adjusted $R^2$ never
+above 0.09.
+
+On the extension, trading costs bind and publication does not. The hedged book turns over 105\% a
+month and breaks even at 36.5 basis points; at a realistic institutional 10 basis points it still
+earns 1.30, and quarterly rebalancing becomes the better implementation once costs exceed roughly 20
+basis points. The return is concentrated in news: 9.3\% of it arrives on the 3.3\% of days around
+earnings announcements, a concentration of 2.8 times. And the decay precedes publication. Measured
+against the full pre-publication average the post-publication fall looks dramatic, but against the
+0.41 the strategy earned over 2000--2021 the post-publication 0.58 is slightly higher. Whatever
+eroded this strategy was in place two decades before the paper existed.
+
+\paragraph{Caveats.} The post-publication window is 55 months, of which only 36 lie beyond the
+paper's own sample, and we treat it as suggestive rather than decisive. Our characteristics,
+retraining frequency and beta construction all differ from the paper's. Section~
+ef{sec:gap} sets
+out the five choices that bear on the result and shows which part of the gap each explains;
+Appendix~A lists all sixteen. Every table and figure here is regenerated by a single
+command from our own code and data.
+
+\section{Research objectives: what is new}
+
+Replicating a result is worth doing but is not by itself a contribution. We set out to learn four
+things beyond confirming that the paper's numbers could be reproduced.
+
+\textbf{Whether the result survives an independent rebuild.} Ours could have failed in several ways:
+a different characteristic set, independently written code, a different CRSP vintage, and a factor
+structure re-estimated from scratch. Separating the parts of the result that are robust from the
+parts that are not is itself informative, and is only available to someone who rebuilt it.
+
+\textbf{When the anomaly decayed.} McLean and Pontiff (2016) show that published anomalies weaken
+after publication. The paper was posted in May 2020 and its sample ends in 2021, so it cannot speak
+to its own afterlife. Our interest is not simply whether the strategy decayed but \emph{when}, which
+requires the long sample a subperiod split provides.
+
+\textbf{Whether a Sharpe ratio near two is an investment opportunity or an accounting identity.} The
+portfolios in this literature are frictionless. A strategy that replaces its entire book every month
+across two thousand names may not be implementable, and the APT is a no-arbitrage argument whose
+force depends on the trade actually being available (Novy-Marx and Velikov, 2016).
+
+\textbf{Whether the return is risk or mispricing.} The paper establishes that the return is not
+compensation for exposure to the latent factors; it does not establish what it is. The two
+candidates have different observable signatures. Risk compensation accrues smoothly with time;
+mispricing corrected by information arrives in bursts when information does, and earnings
+announcements are the cleanest scheduled instance (Engelberg, McLean and Pontiff, 2018).
+
+\section{Short literature review}
+
+The paper sits at the intersection of three literatures.
+
+\textbf{Arbitrage pricing and latent factors.} Ross (1976) shows that under a factor structure and
+no arbitrage, expected returns are approximately linear in factor betas. Chamberlain and Rothschild
+(1983) extend this to approximate factor structures and show the factors can be recovered from the
+eigenvectors of the covariance matrix. Connor and Korajczyk (1986, 1988) make this practical with
+asymptotic principal components for large cross-sections, and Pelger (2020) shows high-frequency
+data identify the factors more precisely. Following Lewellen and Nagel (2006), betas are
+re-estimated over short windows so that they vary over time. The empirical point that matters here
+is dimensionality: if roughly fifty factors are needed to explain half the variance of individual
+returns, testing the APT requires hedging dozens of factors, not three.
+
+\textbf{Characteristics versus covariances.} Daniel and Titman (1997) argue that characteristics
+rather than covariances explain average returns. Kozak, Nagel and Santosh (2018) counter that,
+absent near-arbitrage, a few principal components of characteristic portfolios must price the
+cross-section. Kelly, Pruitt and Su (2019) and Lettau and Pelger (2020) estimate factors whose
+loadings depend on characteristics, and Kim, Korajczyk and Neuhierl (2021) construct arbitrage
+portfolios in a related spirit. The design we replicate adjudicates between these by hedging the
+\emph{estimated} factor space rather than a named model.
+
+\textbf{Machine learning and anomaly decay.} Gu, Kelly and Xiu (2020) establish that
+machine-learning forecasts of returns from characteristics add substantial out-of-sample value,
+which is the forecasting step here. McLean and Pontiff (2016) document that anomalies decay out of
+sample and further after publication; Engelberg, McLean and Pontiff (2018) show anomaly returns
+cluster on news days; Novy-Marx and Velikov (2016) show trading costs eliminate many anomalies
+outright. Our extension applies all three to the paper's own result.
+
+\section{Data}
+
+All returns come from CRSP through WRDS: monthly and daily files for US common stocks (share codes
+10 and 11) on the NYSE, AMEX and NASDAQ. History begins in January 1965 so that the first rolling
+beta and forecasting windows are complete by 1974. Market excess returns and the risk-free rate come
+from the Kenneth R. French data library. Following the paper, we drop stocks below the 20th
+percentile of NYSE market capitalisation, recomputed every month.
+
+The monthly file holds 4{,}671{,}509 stock-months across 38{,}153 securities, of which 1{,}349{,}751
+are in the eligible universe; the daily file holds 47{,}897{,}659 stock-days. The universe averages
+1{,}875 stocks a month, ranging from 1{,}056 to 3{,}197, and Table~\ref{tab:summary} describes it by
+decade. We use two sample periods throughout:
+\textbf{1974--2021} for the replication, matching the paper exactly (576 months), and
+\textbf{1974--2024} for the extension, the latest month for which we have both CRSP and
+characteristics.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary statistics of the eligible investment universe, by decade. Excess returns are
+monthly, in percent, computed over eligible stock-months. Market capitalisation is in millions of
+nominal dollars. The first and last decades cover five years each.}
+\label{tab:summary}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Decade & Avg.\ stocks & Min & Max & Mean exret (\%) & SD exret (\%) & Median cap (\$m) \\
+\midrule
+1965--69 & 1{,}109 & 1{,}056 & 1{,}181 & 1.09 & 9.78 & 154 \\
+1970s    & 1{,}577 & 1{,}159 & 1{,}844 & 0.86 & 11.47 & 132 \\
+1980s    & 1{,}817 & 1{,}684 & 1{,}963 & 1.38 & 11.20 & 301 \\
+1990s    & 2{,}366 & 1{,}851 & 3{,}030 & 2.04 & 14.28 & 588 \\
+2000s    & 2{,}059 & 1{,}768 & 3{,}197 & 1.45 & 16.94 & 1{,}372 \\
+2010s    & 1{,}826 & 1{,}733 & 1{,}965 & 1.64 & 12.04 & 2{,}547 \\
+2020--24 & 2{,}095 & 1{,}853 & 2{,}354 & 1.57 & 17.80 & 3{,}288 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Characteristics} are the Chen--Zimmermann signed predictors (2022), with size and short-term
+reversal rebuilt from CRSP. We apply the paper's coverage rule per training window: a signal enters
+only if it is at least 90\% non-missing across that window's sixty months, admitting 55--115 signals
+per window and 115 in total. Each signal is ranked across stocks within a month and mapped to
+$[-1,1]$, with missing values set to the median rank. Average signal availability rises from 46\% of
+qualifying signals in the late 1960s to 72\% in the 2010s.
+
+\textbf{Earnings announcement dates} come from Compustat. Our WRDS accounts cannot read the
+CRSP--Compustat Merged link table, so we match announcements to \texttt{permno} by 8-digit CUSIP.
+This links 53\% of all Compustat announcements, which makes the concentration measured in
+Section~\ref{sec:news} a lower bound rather than an estimate (D5).
+
+\section{Empirical strategy}
+
+The pipeline has four steps, shown in Figure~\ref{fig:flow}, each using only information available
+at the time.
+
+\textbf{Latent factor betas.} At each month-end $t$ we take the trailing 252 daily returns for every
+eligible stock, winsorise and demean, and take the singular value decomposition of the resulting
+matrix. This gives each stock a loading on each of 100 latent factors (statistical directions of
+co-movement, not named styles), re-estimated every month. A stock needs at least 240 of 252 days;
+missing days are set to zero after demeaning.
+
+\textbf{Return forecasts.} We forecast each stock's month-$t{+}1$ excess return from its
+characteristics at $t$ using a random forest (500 trees, depth 5), with OLS and LASSO as checks.
+Models are retrained annually on a trailing 60-month window, a compute-driven simplification of the
+paper's monthly retraining (D1). Over 1974--2024 the top-minus-bottom decile
+spread is 1.29\% a month ($t=5.4$) for the forest, 1.27\% ($t=6.3$) for OLS and 1.08\% ($t=6.4$) for
+LASSO.
+
+\textbf{Portfolio construction.} For each formation month we solve for weights $w$ minimising
+$\tfrac12 w'w$ subject to $\sum_i w_i = 0$ (zero cost), $w'\mu = 1$ (one unit of exposure to the
+forecast) and, for the hedged book, $w'\beta_k = 0$ for each of the $K=50$ leading factors. With
+roughly 1{,}900 stocks and 52 constraints the system is heavily underdetermined, so a minimum-norm
+solution exists and is unique; weights are scaled to a gross book of \$2. A portfolio formed at $t$
+earns the month $t{+}1$ return.
+
+\textbf{Timing.} Every predictive stage carries an automated look-ahead test that rebuilds the
+month-$t$ output on data truncated at $t$ and requires it to be identical.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{pipeline_flow.png}
+\caption{The pipeline. Daily returns give latent factor betas; characteristics give machine-learning
+return forecasts; the two are combined into a zero-cost long--short portfolio and then into the same
+portfolio constrained to zero exposure on all fifty leading factors.}
+\label{fig:flow}
+\end{figure}
+
+\section{Results}
+
+\subsection{The factor structure is high-dimensional}
+
+Figure~\ref{fig:var} reports the average share of daily return variance explained by the first $k$
+latent factors over 1974--2021. Fifty factors explain 54\% of variance against roughly 50\% in the
+paper, and it takes 41 factors to reach half. One hundred factors still leave more than a quarter
+unexplained. A test of the APT therefore has to hedge dozens of factors, which is why the main
+specification neutralises fifty.
+
+Our first factor is notably stronger than the paper's: 22\% of variance against roughly 8\%. We
+verified this is not an error. Raw and excess returns give identical shares, and the first factor's
+share tracks the average $R^2$ of stocks on the equal-weighted market. Removing the NYSE size filter
+drops the share toward the paper's (4.9\% in 1985), which suggests the paper's figure used a broader
+universe than its caption states.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{figure1.png}
+\caption{Cumulative share of daily return variance explained by the first $k$ latent factors,
+averaged over the 576 months of 1974--2021. Grey markers are the paper's approximate values.}
+\label{fig:var}
+\end{figure}
+
+\subsection{But exposure to those factors is not priced}
+
+Table~\ref{tab:factors} reports zero-cost portfolios with a beta of one on a single latent factor and
+zero on the other 49. Under the APT these are pure undiversifiable risk and should be the
+best-compensated portfolios available. They are not. Annualised Sharpe ratios run from $-0.32$ to
+$0.26$, signs alternate, and no factor approaches the market's 0.52. Every sign matches the paper's.
+Two of the first five carry marginally significant Newey--West $t$-statistics (factors 2 and 3, at
+$+2.08$ and $-1.99$), but they point in opposite directions, which is harder to read as risk
+compensation than as noise over 48 years.
+
+\begin{table}[htbp]
+\centering
+\caption{Factor-exposure portfolios, 1974--2021. Annualised Sharpe ratios of zero-cost portfolios
+with unit beta on one latent factor and zero on all others, with Newey--West $t$-statistics (12 lags)
+on the monthly mean. Paper values are from its Table 2.}
+\label{tab:factors}
+\small
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+Factor & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+\midrule
+Sharpe, ours  & 0.01 & 0.26 & $-$0.32 & 0.17 & $-$0.21 & $-$0.04 & $-$0.07 & $-$0.09 & $-$0.05 & $-$0.12 \\
+$t$-statistic & 0.06 & 2.08 & $-$1.99 & 1.23 & $-$1.30 & & & & & \\
+Sharpe, paper & 0.05 & 0.11 & $-$0.02 & 0.14 & $-$0.08 & & & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The headline: hedging raises the Sharpe ratio}
+
+Table~\ref{tab:main} is the central result. The market row matches the paper to two decimals, which
+is the best available check that our universe, filters and return timing agree with theirs. Hedging
+the long--short book against all fifty factors costs 0.16\% of monthly return and removes 3.31
+points of monthly volatility: it keeps 83\% of the return and removes 69\% of the risk. The Sharpe
+ratio rises from 0.69 to 1.86, and the hedged mean is the \emph{most} significant of the three
+($t = 7.52$) despite being the smallest.
+
+\begin{table}[htbp]
+\centering
+\caption{Main result, 1974--2021 (576 months). Monthly means and standard deviations in percent;
+Sharpe ratios annualised; $t$-statistics are Newey--West with 12 lags. Paper values are from its
+Table 6.}
+\label{tab:main}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+& \multicolumn{4}{c}{Ours} & Paper \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-6}
+& Mean (\%) & SD (\%) & Sharpe & $t$ & Sharpe \\
+\midrule
+Market                        & 0.683 & 4.56 & 0.52 & 3.55 & 0.52 \\
+Long--short, unhedged         & 0.959 & 4.79 & 0.69 & 4.60 & 0.84 \\
+Beta-neutral, hedged ($K=50$) & 0.795 & 1.48 & \textbf{1.86} & \textbf{7.52} & 2.31 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+That direction is the finding. Hedging is subtractive, so a reader should expect a constrained
+portfolio to do worse. It nearly triples the Sharpe ratio instead, which can only happen if the
+return forecast carries information orthogonal to all fifty factors. Our level is below the paper's,
+but the multiplier, 2.68 against their 2.75, is what the theory is about, and it agrees to
+within 3\%.
+
+The gain is immediate and then flat. Hedging five factors already takes the forest-based Sharpe ratio
+from 0.69 to 1.57; ten gives 1.75; twenty-five and fifty both give 1.86; one hundred gives 1.74. The
+small decline at $K=100$ is expected, since the smallest factors have the noisiest betas and
+constraining against noise costs forecast exposure. With OLS forecasts the hedged Sharpe ratio is
+2.65, above the paper's, so our shortfall is a property of the forecasting step rather than the
+hedge.
+
+Figure~\ref{fig:cum} shows what hedging does to risk. Over 1974--2021 one dollar grows to \$27.6 in
+the market, \$128.1 unhedged and \$90.0 hedged, but the hedged path is far smoother. Its worst
+month is $-5.2\%$ and its deepest drawdown $-12.9\%$, against $-23.2\%$ and $-54.2\%$ for the market.
+The 1987, 2000--02, 2008 and 2020 crashes are common-factor events, and removing exposure to the
+factors removes almost all of the catastrophic risk while leaving the return.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\textwidth]{figure7.png}
+\caption{Growth of \$1, log scale, 1974--2021. The hedged portfolio's path is far smoother than the
+unhedged one's, and both flatten after 2000.}
+\label{fig:cum}
+\end{figure}
+
+\subsection{Comparison with the paper, and what accounts for the gap}\label{sec:gap}
+
+Because this is a replication, the differences from the paper are part of the result rather than a
+footnote to it. Table~\ref{tab:gap} sets our headline numbers beside theirs.
+
+\begin{table}[htbp]
+\centering
+\caption{Our results against the paper's. Monthly means and standard deviations in percent, Sharpe
+ratios annualised, 1974--2021. Paper values are from its Table 6.}
+\label{tab:gap}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{Paper} & \multicolumn{3}{c}{Ours} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+& Mean & SD & Sharpe & Mean & SD & Sharpe \\
+\midrule
+Market                & 0.68 & 4.57 & 0.52 & 0.68 & 4.56 & 0.52 \\
+Long--short, unhedged & 1.05 & 4.33 & 0.84 & 0.96 & 4.79 & 0.69 \\
+Beta-neutral, hedged  & 0.93 & 1.40 & 2.31 & 0.80 & 1.48 & 1.86 \\
+\midrule
+Hedged, 1974--1999    &      &      & 2.32 &      &      & \textbf{3.47} \\
+Hedged, 2000--2021    &      &      & 0.91 &      &      & 0.41 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three things follow.
+
+\textbf{The data agree.} The market row matches to two decimals in all three statistics. Since both
+teams build the market portfolio from the same CRSP universe under the same filters, a mistake in
+our data pull, size screen or return timing would appear here. None does, which means the remaining
+differences are differences in method, not in inputs.
+
+\textbf{The shortfall is in the forecast, not the hedge.} Our hedged mean is 15\% below the paper's
+while our hedged volatility is only 6\% above it. Substituting one at a time into the Sharpe ratio
+separates the two: giving our portfolio the paper's volatility while keeping our mean raises 1.86 to
+1.97, closing 0.11 of the 0.44 gap, whereas giving it the paper's mean while keeping our volatility
+raises it to 2.18, closing 0.32. Roughly three-quarters of the gap is the return we fail to
+forecast, not risk we fail to hedge. The simplifications in how we hedge (D3, D4) cost us little;
+the simplifications in how we forecast (D1, D2) cost us most of the difference. Consistent with
+this, OLS forecasts (the same hedge, a different model) give a hedged Sharpe ratio of 2.65,
+above the paper's.
+
+\textbf{The gap is not a level shift.} We beat the paper before 2000 (3.47 against 2.32) and trail
+it afterwards (0.41 against 0.91). A uniform penalty from our simplifications would move both
+subperiods the same way; this does not. The pattern instead suggests the characteristics we use
+predicted unusually well in the early sample and unusually badly in the later one, which is a
+statement about the Chen--Zimmermann signal set (D2) rather than about the test design.
+
+The five choices that account for this are D1 to D5 in Appendix~A: annual rather than monthly
+retraining of the forecasting models, the Chen--Zimmermann signal set in place of the paper's,
+hedging on month-$t$ betas rather than forecast betas, omitting the paper's five
+characteristic-based betas, and matching earnings dates by CUSIP because our WRDS accounts cannot
+read the CRSP--Compustat Merged table. All were decided before we saw the results they affect.
+
+\subsection{No standard factor model explains the return}
+
+If the hedged return were a known anomaly in disguise, controlling for standard factor models would
+remove it. Table~\ref{tab:alphas} shows it does not: the hedged alpha is 0.71\%--0.83\% a month under
+every model, within about 0.1 of the paper's in each case, and the adjusted $R^2$ never exceeds 0.09.
+This is what hedging fifty latent factors implies: the traded factors are themselves combinations
+of common variation already removed. Momentum is the only standard factor with a significant loading
+on both books (0.60 unhedged and 0.10 hedged, against the paper's 0.58 and 0.07).
+
+\begin{table}[htbp]
+\centering
+\caption{Alphas in percent per month, Newey--West $t$-statistics in parentheses, 1974--2021
+(Stambaugh--Yuan 1974--2016, 516 months, as in the paper). Paper values from its Tables 10--11.}
+\label{tab:alphas}
+\small
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{Unhedged} & \multicolumn{2}{c}{Hedged} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Model & Paper & Ours & Paper & Ours \\
+\midrule
+CAPM            & 1.24 (7.25) & 1.10 (5.42) & 0.92 (14.09) & 0.82 (7.63) \\
+FF3             & n/a         & 1.20 (5.83) & n/a          & 0.83 (7.55) \\
+FF5 + momentum  & 0.57 (3.51) & 0.86 (4.91) & 0.82 (13.04) & 0.77 (6.98) \\
+$q^5$           & 0.38 (1.72) & 0.76 (3.39) & 0.72 (10.18) & 0.71 (6.30) \\
+Stambaugh--Yuan & 0.33 (1.54) & 0.71 (3.24) & 0.84 (12.36) & 0.83 (7.06) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Our $t$-statistics are roughly half the paper's at similar alphas because we use Newey--West standard
+errors throughout and the paper appears to use ordinary least squares; under OLS errors our hedged
+CAPM $t$-statistic is 13.1 against their 14.09 (D16). Every alpha is significant
+under either estimator. Our unhedged alphas survive $q^5$ and Stambaugh--Yuan where the paper's do
+not, consistent with our characteristic set overlapping less with the investment and profitability
+signals behind those models.
+
+\subsection{Fama--MacBeth regressions}
+
+Cross-sectional regressions of realised returns on the forecast reproduce all three of the paper's
+findings. The slope on the forecast is positive and below one (0.56); it is nearly unchanged when
+five or fifty betas are added as controls (0.53 and 0.52); and it becomes \emph{more} significant,
+not less, with the betas included ($t$ rising from 4.98 to 7.23). That rise is attributable to the
+betas and not to the smaller sample the beta specifications use: restricting the forecast-only
+regression to the same stocks leaves $t = 4.90$.
+
+\subsection{Surprises}
+
+Three results surprised us. The first is the \emph{direction} of the hedging effect. Constraining a
+portfolio should make it worse, and a reader meeting Table~\ref{tab:main} for the first time should
+expect the hedged Sharpe ratio to fall below the unhedged 0.69. It nearly triples instead. That can
+only happen if the forecast carries information orthogonal to all fifty factors, which is the whole
+claim under test.
+
+The second is that our first latent factor explains 22\% of return variance against the paper's 8\%,
+and that the gap traces to the universe rather than to an error. Without the NYSE size filter our
+share falls close to the paper's, which suggests the paper's Figure 1 was computed on a broader
+universe than its caption states.
+
+The third is that OLS beats the random forest. With OLS forecasts the hedged Sharpe ratio is 2.65,
+above the paper's 2.31, while the forest gives 1.86. We report the forest as the main model because
+the paper does, and switching after seeing the results would be a choice made on the outcome, but
+it means our shortfall against the paper lies in the forecasting step, not in the hedge.
+
+\section{Robustness checks}
+
+\subsection{Subsamples}
+
+Table~\ref{tab:subsamples} splits the full 1974--2024 sample at four dates. The hedged portfolio
+earns a positive Sharpe ratio in all eight windows, so the APT prediction is rejected in every
+regime. It beats the market in five of eight; the three exceptions are the three most recent windows.
+
+\begin{table}[htbp]
+\centering
+\caption{Annualised Sharpe ratios around four events, 1974--2024.}
+\label{tab:subsamples}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Window & Months & Market & Unhedged & Hedged \\
+\midrule
+Before Volcker (to 1979-09)     &  69 & 0.19 & 1.76 & 3.27 \\
+After Volcker                   & 543 & 0.55 & 0.64 & 1.62 \\
+Before GFC (to 2008-08)         & 416 & 0.41 & 1.03 & 2.49 \\
+After GFC                       & 196 & 0.71 & 0.01 & 0.38 \\
+Before COVID (to 2020-02)       & 554 & 0.47 & 0.81 & 1.92 \\
+After COVID                     &  58 & 0.80 & $-$0.12 & 0.47 \\
+Before publication (to 2020-05) & 557 & 0.47 & 0.78 & 1.90 \\
+After publication               &  55 & 0.86 & $-$0.02 & 0.58 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The four splits are nested and are telling one story, not four: each later window simply starts
+further past 2000. The after-GFC window gives 0.38, \emph{worse} than the post-publication window
+beginning twelve years later, which is not what four independent event effects would look like. The
+underlying pattern is the subperiod break: hedged Sharpe 3.47 in 1974--1999 against 0.41 in
+2000--2021. Across all four splits the hedged portfolio's monthly volatility stays between 1.35\% and
+1.49\%: the hedge keeps working in every regime, and what falls is the mean.
+
+\subsection{After publication}
+
+The paper was posted in May 2020. Measured against the full pre-publication average of 1.90, the
+hedged Sharpe ratio's fall to 0.58 over the subsequent 55 months looks like a textbook publication
+effect. It is not, for two reasons. First, the relevant comparison is the regime that actually
+preceded publication: over 2000--2021 the hedged Sharpe ratio was 0.41, so the post-publication 0.58
+is slightly \emph{higher}. Second, the paper's sample runs to December 2021, so 19 of those 55 months
+lie inside it and only 36 are genuinely new data.
+
+Post-publication alphas tell the same story: the hedged book retains a significant alpha against the
+CAPM (0.27\%, $t=2.7$), FF3 (0.23\%, $t=2.4$) and $q^5$ (0.25\%, $t=2.1$) but not FF5 + momentum
+(0.18\%, $t=1.3$), while the unhedged book's alphas are indistinguishable from zero under every
+model. We therefore report decay that \emph{predates} publication, which we regard as the more
+interesting finding: the effect was largely gone before anyone could have traded on this paper.
+
+\subsection{Trading costs}
+
+The hedged book turns over 105\% a month, the unhedged book 93\%. Table~\ref{tab:costs} reports
+performance net of one-way costs over the full 1974--2024 sample, where the gross hedged Sharpe ratio
+is 1.78 rather than the 1.86 of Table~\ref{tab:main}, which stops in 2021.
+
+\begin{table}[htbp]
+\centering
+\caption{Annualised Sharpe ratios net of one-way trading costs, 1974--2024 (612 months).}
+\label{tab:costs}
+\small
+\begin{tabular}{lrrr}
+\toprule
+One-way cost & Hedged, monthly & Unhedged, monthly & Hedged, quarterly \\
+\midrule
+0 bp (gross)   & 1.78 & 0.70 & 1.15 \\
+10 bp          & 1.30 & 0.56 & 0.96 \\
+25 bp          & 0.57 & 0.36 & \textbf{0.65} \\
+50 bp          & $-$0.67 & 0.02 & 0.14 \\
+\midrule
+Break-even     & 36.5 bp & 51.7 bp & \textbf{57.0 bp} \\
+Turnover/month & 1.045 & 0.935 & 0.417 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The strategy survives institutional costs and not retail ones: at 10 basis points the hedged Sharpe
+ratio is still 1.30, at 25 it is 0.57, and it reaches zero at 36.5. Note that the hedged book breaks
+even at a \emph{lower} cost than the unhedged one despite its much higher Sharpe ratio, because
+break-even depends on return per dollar traded rather than on return per unit of risk.
+
+\subsection{Frequency: weekly betas and quarterly rebalancing}
+
+Re-estimating betas from 104 weekly returns rather than 252 daily ones gives a hedged Sharpe ratio of
+1.68 against 1.86, so the result does not depend on the frequency at which the factor structure is
+measured. Rebalancing quarterly instead of monthly gives 1.14, still more than double the market,
+with the ordering of the three portfolios unchanged in every subperiod. The loss is in return rather
+than risk control: the mean falls from 0.795\% to 0.474\% while the standard deviation barely moves
+(1.48\% to 1.44\%), so the beta constraints still bind three months after formation and what decays
+is the forecast. Because quarterly rebalancing cuts turnover by 60\%, it becomes the better
+implementation once costs exceed roughly 20 basis points (Table~\ref{tab:costs}).
+
+\subsection{Discount rates or cash-flow news?}\label{sec:news}
+
+If the hedged return compensates risk it should accrue smoothly; if it is mispricing being corrected,
+it should arrive when firm-specific information does. We split every daily return in the holding
+month into days within one trading day of an earnings announcement and all other days.
+
+Announcement days are 3.3\% of the trading days we hold and deliver 9.3\% of the hedged portfolio's
+total return, a concentration of 2.8 times, with a Newey--West $t$-statistic of 5.15 on the
+announcement-day component alone. The unhedged book is slightly less concentrated, at 2.6 times. This
+favours mispricing corrected by cash-flow news over a smoothly accruing risk premium.
+
+Two caveats. Our CUSIP link captures only 53\% of Compustat announcements, so unflagged announcement
+days are counted as ordinary days and 2.8 is a lower bound. And 2.8 times is well short of the
+roughly six times Engelberg, McLean and Pontiff (2018) report for published anomalies: 91\% of the
+return still arrives on ordinary days, so news is part of the story rather than all of it.
+
+\section{Concluding remarks}
+
+\paragraph{What we learned.} The paper's central claim survives an independent rebuild. A portfolio
+hedged against the fifty largest latent factors earns an annualised Sharpe ratio of 1.86 against the
+market's 0.52, where the APT predicts approximately zero, while exposure to those same factors earns
+nothing. The mechanism replicates more precisely than the magnitude: our market Sharpe ratio matches
+the paper's exactly and our hedging multiplier agrees to within 3\%, so our lower level is a property
+of the forecasting step, not the hedge. Most of the violation is historical (3.47 before 2000
+against 0.41 after), and across every event split the hedge keeps working while the mean falls, so
+what has decayed is the predictive content of characteristics. Finally, the return behaves like
+mispricing: it arrives with news and it is bounded by frictions.
+
+\paragraph{What we would do differently.} We would hedge forecast betas and add the paper's five
+characteristic-based betas, the two places we knowingly did less than the paper. We would retrain the
+forecasting models monthly rather than annually, since we have concluded the result depends mainly on
+forecast quality. We would check each forecast for cross-sectional dispersion before building
+portfolios on it: our LASSO forecasts are identical across stocks in 276 of 660 months, and we found
+out only when a downstream result looked strange. We would settle data access first, since the
+missing CCM link turns our cash-flow result into a lower bound. And we would specify the holding set
+without reference to the future: our formation panel required a stock to have a return in $t{+}1$, a
+look-ahead condition that proved immaterial (0.072\% of stock-months) but should not have been there.
+
+\paragraph{Contribution.} Beyond the replication itself, our contribution is the timing of the decay.
+McLean and Pontiff (2016) attribute anomaly decay substantially to publication, and the natural
+extension of this paper is to ask whether its own result decayed once public. It did not, in the
+sense that matters: the post-publication Sharpe ratio of 0.58 is higher than the 0.41 earned over
+2000--2021. The decay happened around 2000, two decades before this paper existed. We also put a
+bound on the violation: the arbitrage the APT forbids does exist, but only below 36.5 basis points of
+trading cost, and it pays mostly on announcement days. That is a smaller and more fragile anomaly
+than a Sharpe ratio of 1.86 suggests, and it points toward limits to arbitrage rather than a standing
+rejection of no-arbitrage pricing.
+
+\paragraph{What we cannot settle.} We cannot distinguish mispricing from a risk factor nobody has
+named. This is the joint hypothesis problem, and no quantity of data resolves it. Hedging fifty
+empirically extracted factors rather than three named ones makes the missing-factor explanation
+expensive, since such a factor would have to be priced while barely contributing to common
+variation, a strange kind of systematic risk. But it does not eliminate it. Our announcement-day evidence tilts
+the reading toward mispricing; it does not close the question.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{Chamberlain1983} Chamberlain, G., and M. Rothschild (1983). Arbitrage, factor structure, and mean-variance analysis on large asset markets. \textit{Econometrica} 51(5), 1281--1304.
+\bibitem{Chen2022} Chen, A. Y., and T. Zimmermann (2022). Open source cross-sectional asset pricing. \textit{Critical Finance Review} 11(2), 207--264.
+\bibitem{Connor1986} Connor, G., and R. A. Korajczyk (1986). Performance measurement with the arbitrage pricing theory. \textit{Journal of Financial Economics} 15(3), 373--394.
+\bibitem{Connor1988} Connor, G., and R. A. Korajczyk (1988). Risk and return in an equilibrium APT. \textit{Journal of Financial Economics} 21(2), 255--289.
+\bibitem{Daniel1997} Daniel, K., and S. Titman (1997). Evidence on the characteristics of cross sectional variation in stock returns. \textit{Journal of Finance} 52(1), 1--33.
+\bibitem{Engelberg2018} Engelberg, J., R. D. McLean, and J. Pontiff (2018). Anomalies and news. \textit{Journal of Finance} 73(5), 1971--2001.
+\bibitem{Gu2020} Gu, S., B. Kelly, and D. Xiu (2020). Empirical asset pricing via machine learning. \textit{Review of Financial Studies} 33(5), 2223--2273.
+\bibitem{Kelly2019} Kelly, B. T., S. Pruitt, and Y. Su (2019). Characteristics are covariances: A unified model of risk and return. \textit{Journal of Financial Economics} 134(3), 501--524.
+\bibitem{Kim2021} Kim, S., R. A. Korajczyk, and A. Neuhierl (2021). Arbitrage portfolios. \textit{Review of Financial Studies} 34(6), 2813--2856.
+\bibitem{Kozak2018} Kozak, S., S. Nagel, and S. Santosh (2018). Interpreting factor models. \textit{Journal of Finance} 73(3), 1183--1223.
+\bibitem{Lettau2020} Lettau, M., and M. Pelger (2020). Factors that fit the time series and cross-section of stock returns. \textit{Review of Financial Studies} 33(5), 2274--2325.
+\bibitem{Lewellen2006} Lewellen, J., and S. Nagel (2006). The conditional CAPM does not explain asset-pricing anomalies. \textit{Journal of Financial Economics} 82(2), 289--314.
+\bibitem{LopezLira2023} Lopez-Lira, A., and N. Roussanov (2023). Do common factors really explain the cross-section of stock returns? Working paper, SSRN 3628120.
+\bibitem{McLean2016} McLean, R. D., and J. Pontiff (2016). Does academic research destroy stock return predictability? \textit{Journal of Finance} 71(1), 5--32.
+\bibitem{NovyMarx2016} Novy-Marx, R., and M. Velikov (2016). A taxonomy of anomalies and their trading costs. \textit{Review of Financial Studies} 29(1), 104--153.
+\bibitem{Pelger2020} Pelger, M. (2020). Understanding systematic risk: A high-frequency approach. \textit{Journal of Finance} 75(4), 2179--2220.
+\bibitem{Ross1976} Ross, S. A. (1976). The arbitrage theory of capital asset pricing. \textit{Journal of Economic Theory} 13(3), 341--360.
+\end{thebibliography}
+
+\appendix
+\section{Deviations from the paper}
+
+Table~\ref{tab:devs} lists every choice we made that differs from the paper. D1--D5 bear directly
+on the headline result and are discussed in Section~\ref{sec:gap}; the rest are recorded for
+completeness. Each was decided before we saw the result it affects.
+
+\begin{table}[htbp]
+\centering
+\caption{All sixteen deviations from the paper, with their expected effect on our numbers.}
+\label{tab:devs}
+\small
+\begin{tabular}{p{0.7cm}p{6.3cm}p{7.0cm}}
+\toprule
+& Deviation & Effect \\
+\midrule
+\multicolumn{3}{l}{\textit{Bearing on the headline result}} \\
+D1 & Forecasting models retrained annually on a trailing 60 months, not monthly & Weaker forecasts, so a lower hedged mean. The largest single contributor to our gap \\
+D2 & Chen--Zimmermann open-source signals instead of the paper's characteristic set & 115 signals qualify at some point; predictive power differs by period \\
+D3 & Hedge uses month-$t$ SVD betas rather than forecast betas & Slightly less complete hedge; hedged volatility 1.48\% against the paper's 1.40\% \\
+D4 & The 50 latent factors only; no characteristic-based betas & The paper reports these raise its Sharpe ratio, so ours should be lower \\
+D5 & Earnings dates matched to CRSP by CUSIP, as our WRDS accounts cannot read the CCM link table & 53\% of announcements link, so the 2.8$\times$ concentration is a lower bound \\
+\addlinespace
+\multicolumn{3}{l}{\textit{Forecasting}} \\
+D6 & Training targets winsorised at 1\%/99\% within each month & Steadier fits; a few stock-months return +300\% to +600\% unclipped \\
+D7 & Random forest trained on returns relative to the monthly cross-sectional mean & Portfolios are zero-cost, so a per-month constant does not change them \\
+\addlinespace
+\multicolumn{3}{l}{\textit{Betas and data}} \\
+D8 & Missing daily returns set to zero after demeaning; stocks need 240 of 252 days & At most 12 days filled, so thinly traded stocks' betas shrink slightly toward zero \\
+D9 & History starts in 1965, before the paper's 1974 start & None: the extra years are warm-up for the rolling windows \\
+D10 & CRSP CIZ returns with legacy share and exchange classifications & 25{,}746 stock-months lack a valid classification and are excluded from the universe \\
+D11 & Announcement-day coverage is incomplete: the window flags 3.3\% of held stock-days against about 4.8\% under full coverage & Unflagged announcement days count as ordinary days, biasing the concentration down \\
+\addlinespace
+\multicolumn{3}{l}{\textit{Tests and implementation}} \\
+D12 & The Stambaugh--Yuan model uses the Fama--French SMB & Loadings are not comparable in scale to the paper's; alphas and $t$-statistics are \\
+D13 & Fama--MacBeth regressions use the random forest as the main forecast & None: this matches the paper \\
+D14 & Table 2 and the Fama--MacBeth regressions are computed in blocks of formation months & None: blocked and single-pass builds are asserted identical in the test suite \\
+D15 & Our formation panel requires a stock to have a return in $t{+}1$, so a stock in its final month of CRSP coverage is never held & Survivorship. Measured at 830 of 1{,}160{,}408 stock-months, 0.072\%, too small to affect any result \\
+D16 & All $t$-statistics are Newey--West with 12 lags; the paper's appear to be OLS & Ours are roughly half the paper's at similar alphas. Under OLS errors our hedged CAPM $t$ is 13.1 against the paper's 14.09 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+D15 and D16 are ours rather than inherited from any constraint: the first was an error in our own
+specification, found on review and measured rather than removed; the second is a deliberate choice
+to use the more conservative standard errors throughout. D11 is the only one we regard as
+unresolved, in that better data would change the number rather than merely restate it.
+
+\section{Supporting output not reproduced in the text}
+
+Several results are cited above but not printed, because the report is held to roughly fifteen
+pages and each would need a full table. They are not omitted: every one is in the attached archive
+under \texttt{results/}, as the CSV or PNG the pipeline wrote, and each is the direct source of a
+number quoted in the section named below.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{3.6cm}p{8.6cm}p{1.6cm}}
+\toprule
+File in \texttt{results/} & What it holds & Cited in \\
+\midrule
+\texttt{table6\_events.csv} & Three portfolios under all four event splits & \S7.1, \S7.2 \\
+\texttt{table2\_events.csv} & Factor-exposure portfolios under the same splits & \S7.1 \\
+\texttt{table8.csv} & Fama--MacBeth, three models by three specifications & \S6.6 \\
+\texttt{table10.csv} & Alphas and all loadings, five models, both portfolios & \S6.5 \\
+\texttt{table10\_post.csv} & The same regressions after publication & \S7.2 \\
+\texttt{costs.csv} & Turnover and net returns at 0 to 50 bp, four books & \S7.3 \\
+\texttt{table6\_weekly.csv} & Weekly-beta and quarterly-rebalanced variants & \S7.4 \\
+\texttt{comparison.csv} & Each headline number of the paper beside ours & \S6.4 \\
+\texttt{report\_stats.csv} & Statistics quoted in the prose and held nowhere else: $t$-statistics on the means, growth of a dollar, worst months, drawdowns, Sharpe against $K$ & \S6.3 \\
+\texttt{forecast\_quality.csv} & $R^2$ and decile spreads, all three models & \S5 \\
+\texttt{summary\_chars.csv} & Coverage and distribution of each characteristic & \S4 \\
+\texttt{figure4.png} & Cumulative returns of the factor-exposure portfolios & \S6.2 \\
+\texttt{figure6.png} & Sharpe ratio against the number of factors hedged & \S6.3 \\
+\texttt{figure8/9.png} & Cumulative returns split at 2000 & \S6.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Code}
+
+\textbf{The replication code is attached separately, as the zip archive
+\texttt{lr-replication-code.zip}}, rather than printed here. It carries a README describing what
+each module does and how to run it.
+
+The archive contains the full pipeline, the 52 tests, the WRDS download scripts, the configuration,
+and every result table and figure cited above. With the data directory set, all of them are
+regenerated by \texttt{python -m lrrep.pipeline --all}. Without any data at all, \texttt{python -m
+lrrep.pipeline --all --fake} exercises all fourteen stages on synthetic input, which verifies the
+code runs and the file contracts hold; those numbers are never reported, and synthetic runs write to
+a separate directory so they cannot overwrite real output.
+
+Every setting that affects a result (sample windows, estimation windows, the number of factors
+hedged, the trading-cost grid, the event dates, the random seed) is read from
+\texttt{config.yaml} and is not hard-coded anywhere. Timing is enforced rather than assumed: each
+predictive stage carries a test that rebuilds its month-$t$ output from data truncated at $t$ and
+requires the two to be identical.
+
+CRSP and Compustat are licensed through WRDS and cannot be redistributed, so the archive contains no
+data file. The development history, including every pull request and review, is public at
+\url{https://github.com/andreaneenu/lr-replication}.
+
+\end{document}

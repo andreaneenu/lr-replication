@@ -5,6 +5,20 @@ drafts their file(s) in `report/sections/` on their own branch; Member 1 assembl
 and edits it into one voice. Link figures as `../results/figures/<name>.png`; quote numbers only from
 `results/tables/`. The code appendix is generated: `python -m lrrep.report.code_appendix`.
 
+## Two assembled documents
+
+| File | What it is | How it is produced |
+| --- | --- | --- |
+| `report.tex` | **The submission.** A ~15-page paper, LaTeX. | Hand-edited by Member 1. The cut from 14,700 to 4,100 words needed editorial judgement, so it is not generated. |
+| `report.md` | The full-length internal version, every section at full detail. | Generated: `python -m lrrep.report.assemble`. Do not edit it. |
+
+Edit your own file in `sections/`. That keeps `report.md` correct. If a change belongs in the
+submitted paper too, say so and Member 1 will carry it into `report.tex`.
+
+Compile the paper with `pdflatex report.tex` twice (or upload `report.tex` plus
+`results/figures/` to Overleaf). It needs only standard packages: geometry, booktabs, graphicx,
+amsmath, caption, hyperref.
+
 | File | Guideline section | Owner |
 | --- | --- | --- |
 | `sections/01-cover.md` | 1. Cover page: title, names in ALPHABETICAL order | 1 |
