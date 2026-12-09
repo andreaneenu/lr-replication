@@ -18,6 +18,7 @@ SKIP_NAMES = {"__init__.py"}
 
 def build(out: Path | None = None) -> Path:
     out = out or REPO_ROOT / "report" / "appendix_code.md"
+    out.parent.mkdir(parents=True, exist_ok=True)   # report/ is absent in the submitted code archive
     files: list[Path] = []
     for pattern in INCLUDE:
         files += sorted(p for p in REPO_ROOT.glob(pattern) if p.name not in SKIP_NAMES)
