@@ -17,6 +17,7 @@ SKIP_NAMES = {"__init__.py"}
 
 
 def build(out: Path | None = None) -> Path:
+    """Write every source file listed in INCLUDE into one Markdown appendix (report/appendix_code.md)."""
     out = out or REPO_ROOT / "report" / "appendix_code.md"
     out.parent.mkdir(parents=True, exist_ok=True)   # report/ is absent in the submitted code archive
     files: list[Path] = []
@@ -33,6 +34,7 @@ def build(out: Path | None = None) -> Path:
 
 
 def run(fake: bool = False) -> None:
+    """Stage `code_appendix`: rebuild the code appendix of the report."""
     print(f"wrote {build()}")
 
 

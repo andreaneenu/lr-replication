@@ -71,6 +71,7 @@ def build_factor_portfolios(betas_svd: pd.DataFrame, crsp_monthly: pd.DataFrame,
 
 
 def _fexp_cols(fp: pd.DataFrame, n: int = 10) -> list[str]:
+    """The first n factor-exposure portfolio columns present in `fp`."""
     return [f"fexp_{j}" for j in range(1, n + 1) if f"fexp_{j}" in fp.columns]
 
 
@@ -181,6 +182,7 @@ def load_betas(k: int, fake: bool = False, months: list[pd.Timestamp] | None = N
 
 
 def _month_blocks(months: list[pd.Timestamp], size: int) -> list[list[pd.Timestamp]]:
+    """Split a month list into consecutive blocks of `size` months (to bound memory)."""
     return [months[i:i + size] for i in range(0, len(months), size)]
 
 

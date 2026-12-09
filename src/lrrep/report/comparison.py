@@ -40,6 +40,7 @@ STATS = [("Mean", "mean %/mo"), ("Std. dev", "sd %/mo"), ("Sharpe ratio", "Sharp
 
 
 def _read(name: str) -> pd.DataFrame | None:
+    """Read one of our results tables, or None if that stage has not produced it."""
     p = results_dir() / "tables" / f"{name}.csv"
     return pd.read_csv(p) if p.exists() else None
 
@@ -51,11 +52,13 @@ def _panel_key(label: str) -> str:
 
 
 def _row(section, item, paper, ours, note=""):
+    """One comparison row: paper value, our value and their difference."""
     diff = ours - paper if pd.notna(ours) and pd.notna(paper) else np.nan
     return {"section": section, "item": item, "paper": paper, "ours": ours, "difference": diff, "note": note}
 
 
 def _table6_rows(t6: pd.DataFrame | None) -> list[dict]:
+    """Paper-vs-ours rows for Table 6 (mean, sd, Sharpe of market, long-short and hedged, per period)."""
     rows = []
     ours = {}
     if t6 is not None:
@@ -73,6 +76,7 @@ def _table6_rows(t6: pd.DataFrame | None) -> list[dict]:
 
 
 def _table10_rows(t10: pd.DataFrame | None) -> list[dict]:
+    """Paper-vs-ours rows for Tables 10-11 (alpha, t-stat, R^2, months per model and portfolio)."""
     rows = []
     for model, ports in PAPER_TABLE10.items():
         for p, (a, t, r2, n) in ports.items():
@@ -81,6 +85,7 @@ def _table10_rows(t10: pd.DataFrame | None) -> list[dict]:
             vals = sel.iloc[0] if have else {}
 
             def g(c, vals=vals):
+                """Our value in column c, or NaN when the row is missing."""
                 return float(vals[c]) if c in vals else np.nan
             note = "" if have else "table10.csv not produced yet (Member 7)"
             if have and model == "SY":
@@ -127,6 +132,7 @@ def comparison_table(fake: bool = False) -> pd.DataFrame:
 
 
 def run(fake: bool = False) -> None:
+    """Stage `comparison`: build and save the paper-vs-ours table (results/tables/comparison.csv)."""
     out = comparison_table(fake)
     filled = out["ours"].notna().sum()
     print(f"comparison: {filled}/{len(out)} numbers filled")

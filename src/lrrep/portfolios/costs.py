@@ -78,6 +78,7 @@ def turnover(weights: pd.DataFrame, col: str, crsp_monthly: pd.DataFrame | None 
 
 
 def _rows(name: str, r: pd.Series, to: pd.Series) -> list[dict]:
+    """Rows of the cost table for one portfolio: one per cost level, plus the break-even cost."""
     d = pd.concat([r.rename("r"), to.rename("to")], axis=1, join="inner").dropna()
     rows = []
     for c in [0, *CFG["extension"]["cost_bps"]]:
@@ -104,6 +105,7 @@ def cost_table(portfolios: pd.DataFrame, weights: pd.DataFrame, crsp_monthly: pd
 
 
 def run(fake: bool = False) -> None:
+    """Stage `costs`: turnover and returns after trading costs (results/tables/costs.csv)."""
     pf, w, m = load("portfolios", fake), load("portfolio_weights", fake), load("crsp_monthly", fake)
     t = cost_table(pf, w, m)
     print(t.round(3))

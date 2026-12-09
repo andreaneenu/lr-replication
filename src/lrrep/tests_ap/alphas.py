@@ -131,6 +131,7 @@ def figure_alphas(t: pd.DataFrame, name: str = "table10_alphas") -> None:
 
 
 def run(fake: bool = False) -> None:
+    """Stage `alphas`: Table 10 alphas (replication sample), its figure, and the post-publication version."""
     pf, fx = load("portfolios", fake), load("factors_ext", fake)
     t = table10(pf, fx)
     print(alpha_summary(t).round(2).to_string())

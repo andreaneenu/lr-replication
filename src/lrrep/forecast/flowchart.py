@@ -19,6 +19,7 @@ FILL, ACCENT, ACCENT_FILL = "#f6f8fa", "#0b5cad", "#e8f1fb"
 
 
 def _box(ax, x, y, w, h, title, body, who, accent=False):
+    """Draw one rounded box with a bold title, a body text and the owner's name at the bottom."""
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.008,rounding_size=0.018",
                                 fc=ACCENT_FILL if accent else FILL, ec=ACCENT if accent else LINE,
                                 lw=2.0 if accent else 1.2))
@@ -29,11 +30,13 @@ def _box(ax, x, y, w, h, title, body, who, accent=False):
 
 
 def _arrow(ax, x0, y0, x1, y1, color=MUTED, style="-|>", lw=1.6, ls="-"):
+    """Draw an arrow from (x0, y0) to (x1, y1) in axes coordinates."""
     ax.add_patch(FancyArrowPatch((x0, y0), (x1, y1), arrowstyle=style, mutation_scale=14,
                                  color=color, lw=lw, linestyle=ls, shrinkA=0, shrinkB=0))
 
 
 def draw(path) -> None:
+    """Draw the one-slide method diagram (results/figures/pipeline_flow.png) to `path`."""
     plt.rcParams["font.family"] = ["Inter", "Helvetica", "Arial", "DejaVu Sans"]
     fig = plt.figure(figsize=(13.33, 7.5), dpi=200)
     ax = fig.add_axes([0, 0, 1, 1])
@@ -117,6 +120,7 @@ def draw(path) -> None:
 
 
 def run(fake: bool = False) -> None:
+    """Write the method diagram. Uses no data, so fake and real runs give the same figure."""
     from lrrep.io import figure_path
 
     p = figure_path("pipeline_flow")
