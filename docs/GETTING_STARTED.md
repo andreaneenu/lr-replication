@@ -82,3 +82,23 @@ and what "done" means. Member numbers and names: [TEAM.md](TEAM.md).
   `main`. Your review partner ([CONTRIBUTING.md](../CONTRIBUTING.md)) takes a look, then it gets merged.
 - **Stay in sync:** `git pull upstream main` (or `git pull origin main` if you cloned the team repo directly).
 - **Leave a note** in `docs/status/member-N.md` when you stop, so others (and your agent) know where you are.
+
+---
+
+## Repo setup (repo owner, once)
+
+1. On GitHub, create an empty **public** repository named `lr-replication` (no README, license or .gitignore).
+2. Push this folder (it is already a git repo with one commit):
+   ```bash
+   git remote add origin https://github.com/<owner>/lr-replication.git
+   git push -u origin main
+   ```
+3. Settings → Branches → add a branch protection rule for `main`: require a pull request before merging
+   (approvals: 0, since teammates working from forks can't give counting approvals), require status
+   checks (`tests`, available after CI's first run), and leave force pushes blocked.
+4. Share the repo link. Teammates fork it and open pull requests (CONTRIBUTING.md, "Getting the code").
+   Invite people as collaborators later only if you want them to push directly or merge PRs.
+5. Fill in `docs/TEAM.md` and `.github/CODEOWNERS` as people join.
+6. Create the shared data folder (Georgia Tech OneDrive/Box/Google Drive) and post its link in the team chat,
+   not in the repo: the repo is public and CRSP data is licensed. Members point `LRREP_DATA_DIR` at
+   their synced copy; the layout is in [data/README.md](../data/README.md).

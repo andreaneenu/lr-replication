@@ -6,20 +6,20 @@ Completed annual batches are reusable after validation.
 """
 
 import gc
-from pathlib import Path
 
 import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 import wrds
 
+from lrrep.config import data_dir
 from lrrep.contracts import validate
 from lrrep.data.crsp import build_daily, pull_daily, pull_daily_risk_free
 
 START_YEAR = 1965
 END_YEAR = 2024
 
-DATA_DIR = Path("data/real")
+DATA_DIR = data_dir(fake=False)   # data/real, or LRREP_DATA_DIR if set (same as the monthly script)
 BATCH_DIR = DATA_DIR / "daily_batches"
 
 def download_daily() -> None:

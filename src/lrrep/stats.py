@@ -33,6 +33,7 @@ def summarize(df: pd.DataFrame, cols: list[str] | None = None, pct: bool = True)
 
 
 def subperiod(df: pd.DataFrame, start: str, end: str) -> pd.DataFrame:
+    """Rows of df whose `month` falls in [start, end] (end taken as its month-end)."""
     m = df["month"]
     return df[(m >= pd.Timestamp(start)) & (m <= pd.Timestamp(end) + pd.offsets.MonthEnd(0))]
 

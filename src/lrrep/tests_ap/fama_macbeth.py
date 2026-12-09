@@ -98,6 +98,7 @@ def table8(slopes_by_spec: dict[str, pd.DataFrame], save: bool = True) -> pd.Dat
 
 
 def _controls_label(k: int, sample_k: int) -> str:
+    """Row label of a Table 8 specification: mu alone, or mu plus k beta controls."""
     if k == 0:
         return "mu only" if sample_k == 0 else f"mu only, {sample_k}-beta sample"
     return f"mu + {k} betas"

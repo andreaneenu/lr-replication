@@ -39,6 +39,7 @@ MAIN_COLS = ["mkt", "ls_main", "bn_main"]
 
 
 def _beta_cols(betas: pd.DataFrame, k: int | None) -> list[str]:
+    """beta_1..beta_k column names; error if the betas file has fewer than k. k=None/0 -> [] (unhedged)."""
     if not k:
         return []
     avail = [f"beta_{i}" for i in range(1, k + 1) if f"beta_{i}" in betas.columns]
@@ -76,6 +77,7 @@ def panel_weights(panel: pd.DataFrame, k: int | None) -> pd.Series:
 
 
 def _returns_from(panel: pd.DataFrame, w: pd.Series) -> pd.Series:
+    """Portfolio return per month, sum_i w_i * exret_i(t+1), re-indexed to the realization month t+1."""
     r = (w * panel["exret_next"]).groupby(panel["month"]).sum(min_count=1)
     r.index = r.index + pd.offsets.MonthEnd(1)  # store at the realization month t+1
     r.index.name = "month"
@@ -103,6 +105,7 @@ def main_weights(mu_hat: pd.DataFrame, betas_svd: pd.DataFrame, crsp_monthly: pd
 
 
 def is_quarter_end(month: pd.Series | pd.DatetimeIndex) -> np.ndarray:
+    """True for March, June, September and December month-ends (quarterly rebalancing dates)."""
     return np.asarray(pd.DatetimeIndex(month).month % 3 == 0)
 
 
@@ -128,16 +131,19 @@ def hold_returns(weights: pd.DataFrame, col: str, crsp_monthly: pd.DataFrame, ho
 
 
 def _quarterly(mu_hat, betas_svd, crsp_monthly, mu_col, k) -> tuple[pd.Series, pd.Series]:
+    """Quarterly-rebalanced unhedged and hedged books: main weights formed at quarter-ends, held 3 months."""
     w = main_weights(mu_hat, betas_svd, crsp_monthly, mu_col, k)
     w = w[is_quarter_end(w["month"])]
     return hold_returns(w, "w_ls", crsp_monthly), hold_returns(w, "w_bn", crsp_monthly)
 
 
 def available_models(mu_hat: pd.DataFrame) -> list[str]:
+    """Forecast models whose mu_<model> column exists in mu_hat and is not all NaN."""
     return [m for m in MODELS if f"mu_{m}" in mu_hat.columns and mu_hat[f"mu_{m}"].notna().any()]
 
 
 def main_model(mu_hat: pd.DataFrame) -> str:
+    """Forecast used for the headline portfolios: random forest if available (as in the paper), else OLS."""
     return "rf" if "rf" in available_models(mu_hat) else "ols"
 
 
@@ -255,6 +261,8 @@ def figures7_9(pf: pd.DataFrame) -> None:
 
 
 def run(fake: bool = False) -> None:
+    """Stage `portfolios`: build every portfolio, save portfolios and portfolio_weights, write Table 6,
+    the event and frequency tables, and Figures 6-9."""
     mu, b, m = load("mu_hat", fake), load("betas_svd", fake), load("crsp_monthly", fake)
     bw = load("betas_svd_weekly", fake) if path_for("betas_svd_weekly", fake).exists() else None
     pf = build_portfolios(mu, b, m, load("market", fake), betas_weekly=bw)

@@ -37,6 +37,7 @@ def solve_pure_play(A: np.ndarray, a0: np.ndarray, omega_diag: np.ndarray | None
 
 
 def normalize_gross(w: np.ndarray, gross: float = 2.0) -> np.ndarray:
+    """Rescale weights so sum(|w|) = gross ($1 long, $1 short for gross = 2). Leaves all-zero w alone."""
     s = np.abs(w).sum()
     return w * (gross / s) if s > 0 else w
 

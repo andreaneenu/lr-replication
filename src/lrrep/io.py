@@ -18,10 +18,12 @@ from lrrep.contracts import validate
 
 
 def path_for(name: str, fake: bool = False) -> Path:
+    """Path of contract file `name` in the real or fake data folder."""
     return data_dir(fake) / f"{name}.parquet"
 
 
 def load(name: str, fake: bool = False, columns: list[str] | None = None) -> pd.DataFrame:
+    """Read contract file `name` (optionally only `columns`). A clear error says where to get it if missing."""
     p = path_for(name, fake)
     if not p.exists():
         hint = "run `make fake`" if fake else "sync the shared data folder or ask the file's owner (see docs/CONTRACTS.md)"
@@ -30,6 +32,7 @@ def load(name: str, fake: bool = False, columns: list[str] | None = None) -> pd.
 
 
 def save(df: pd.DataFrame, name: str, fake: bool = False) -> Path:
+    """Validate `df` against the contract for `name`, then write it as Parquet. Returns the path."""
     validate(df, name)
     p = path_for(name, fake)
     p.parent.mkdir(parents=True, exist_ok=True)

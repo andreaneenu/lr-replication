@@ -43,6 +43,7 @@ DEMEAN_TARGET = ("rf",)
 
 
 def _winsorize_by_month(y: pd.Series, month: pd.Series, q: float = TARGET_WINSOR) -> pd.Series:
+    """Clip y at its q and 1-q quantiles within each month (training targets only, DEVIATIONS row 10)."""
     g = y.groupby(month)
     return y.clip(g.transform(lambda v: v.quantile(q)), g.transform(lambda v: v.quantile(1 - q)))
 
@@ -76,6 +77,7 @@ def make_model(name: str):
 
 
 def _feature_cols(df: pd.DataFrame) -> list[str]:
+    """The characteristic columns (c_*) of a chars_clean frame."""
     return [c for c in df.columns if c.startswith("c_")]
 
 

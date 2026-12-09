@@ -39,6 +39,7 @@ _YYYYMM = re.compile(r"^\s*(\d{6})\s*$")
 
 
 def _month_end(yyyymm: pd.Series) -> pd.Series:
+    """YYYYMM integers or strings -> month-end timestamps."""
     return pd.to_datetime(yyyymm.astype(str), format="%Y%m") + pd.offsets.MonthEnd(0)
 
 
@@ -52,6 +53,7 @@ def _read_text(path: Path) -> str:
 
 
 def _find(raw_dir: Path, pattern: str) -> Path:
+    """Newest file in raw_dir matching a glob pattern; a clear error if none is there."""
     hits = sorted(Path(raw_dir).glob(pattern))
     if not hits:
         raise FileNotFoundError(f"no file matching {pattern} in {raw_dir} (run download_raw or see module docstring)")
@@ -129,6 +131,7 @@ def download_raw(raw_dir, q5_years: range | None = None) -> list[Path]:
     raw_dir.mkdir(parents=True, exist_ok=True)
 
     def get(url: str) -> bytes:
+        """Fetch a URL (with a browser-like User-Agent, which some of these sites require)."""
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (lrrep)"})
         with urllib.request.urlopen(req, timeout=60) as r:
             return r.read()
@@ -156,6 +159,7 @@ def download_raw(raw_dir, q5_years: range | None = None) -> list[Path]:
 
 
 def run(fake: bool = False) -> None:
+    """Stage `factors`: download the public factor files if missing, build and save factors_ext."""
     if fake:
         print("external factors: fake file comes from `make fake`; nothing to do")
         return

@@ -157,6 +157,8 @@ def summarize_split(split: pd.DataFrame) -> pd.DataFrame:
 
 
 def run(fake: bool = False) -> None:
+    """Stage `cashflow_news`: split the main portfolios' daily returns into earnings-announcement and
+    other days, summarize by sample window, save results/tables/cashflow_news.csv."""
     from lrrep.config import CFG
 
     ed, w = load("earnings_dates", fake), load("portfolio_weights", fake)

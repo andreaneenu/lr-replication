@@ -75,11 +75,13 @@ def betas_for_month(window: pd.DataFrame, k_max: int) -> tuple[pd.DataFrame, pd.
 # --------------------------------------------------------------------------------------------
 
 def _universe(crsp_monthly: pd.DataFrame) -> dict[pd.Timestamp, np.ndarray]:
+    """{month t: array of permnos in the universe at t}."""
     u = crsp_monthly.loc[crsp_monthly["in_universe"], ["month", "permno"]]
     return {m: g.to_numpy() for m, g in u.groupby("month")["permno"]}
 
 
 def _stack(parts_b: list[pd.DataFrame], parts_e: list[pd.DataFrame]) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Concatenate per-month betas and eigenvalues into contract-shaped frames (empty frames if none)."""
     if parts_b:
         betas = pd.concat(parts_b, ignore_index=True)
     else:
@@ -103,6 +105,7 @@ def _select(window: pd.DataFrame, permnos: np.ndarray | None, min_obs: int) -> p
 
 
 def _month_list(months, candidates: pd.DatetimeIndex) -> list[pd.Timestamp]:
+    """Months to compute: all candidate month-ends, or the requested ones as month-ends."""
     if months is None:
         return list(candidates)
     return sorted({pd.Timestamp(m) + pd.offsets.MonthEnd(0) for m in months})
@@ -254,6 +257,7 @@ def compute_betas_weekly(crsp_daily: pd.DataFrame, crsp_monthly: pd.DataFrame,
 
 
 def run(fake: bool = False) -> None:
+    """Stage `betas`: daily SVD betas and eigenvalues, Figure 1, then weekly-return betas (robustness)."""
     daily, monthly = load("crsp_daily", fake), load("crsp_monthly", fake)
     betas, eig = compute_betas(daily, monthly)
     save(betas, "betas_svd", fake)

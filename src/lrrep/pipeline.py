@@ -34,11 +34,13 @@ STAGES: list[tuple[str, str, int]] = [
 
 
 def run_stage(name: str, fake: bool) -> None:
+    """Import a stage's module and call its run(fake=...)."""
     mod = dict((s, m) for s, m, _ in STAGES)[name]
     importlib.import_module(mod).run(fake=fake)
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Command-line entry point; see the module docstring. Returns a process exit code."""
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--stage", action="append", help="stage name (repeatable)")
     p.add_argument("--all", action="store_true")

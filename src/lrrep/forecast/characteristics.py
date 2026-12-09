@@ -42,6 +42,7 @@ KNOWN = ["Size", "BM", "Mom12m", "GP", "AssetGrowth", "OperProf", "Accruals", "E
 
 
 def _month_from_yyyymm(x: pd.Series) -> pd.Series:
+    """Chen-Zimmermann yyyymm (e.g. 199803) -> month-end timestamp, the formation month t."""
     return pd.to_datetime(x.astype(int).astype(str), format="%Y%m") + pd.offsets.MonthEnd(0)
 
 
@@ -168,6 +169,8 @@ def characteristics_summary(chars_raw: pd.DataFrame) -> pd.DataFrame:
 
 
 def run(fake: bool = False) -> None:
+    """Stage `chars`: read the Chen-Zimmermann file, add CRSP-based signals, save chars_clean and the
+    summary tables. On fake data chars_clean is simulated, so nothing to do."""
     if fake:
         print("chars: fake chars_clean comes from `make fake`; nothing to do")
         return

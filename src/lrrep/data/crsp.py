@@ -506,6 +506,12 @@ def run(fake: bool = False) -> None:
             db.close()
         print("earnings_dates: pulled (CUSIP link) and saved")
 
+    # Report table: universe size, returns and market cap by decade (results/tables/summary_stats.csv).
+    from lrrep.io import save_table
+    monthly = load("crsp_monthly", columns=["permno", "month", "exret", "me", "in_universe"])
+    save_table(summary_stats(monthly), "summary_stats")
+    print("summary_stats: saved")
+
     print("Member 2 pipeline finished.")
 
 

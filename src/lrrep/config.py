@@ -13,6 +13,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
 def load_config(path: Path | None = None) -> dict:
+    """Read config.yaml (or `path`) into a dict; LRREP_DATA_DIR, if set, overrides paths.data_dir."""
     path = path or REPO_ROOT / "config.yaml"
     with open(path) as f:
         cfg = yaml.safe_load(f)

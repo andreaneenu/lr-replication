@@ -25,4 +25,5 @@ def importance_by_group(models: dict, chars: pd.DataFrame, crsp_monthly: pd.Data
 
 
 def run(fake: bool = False) -> None:
+    """Optional stage `importance` (feature importance). Not built: the team dropped it (docs/STATE.md)."""
     raise NotImplementedError("Member 5: load or refit the yearly forests, then importance_by_group")

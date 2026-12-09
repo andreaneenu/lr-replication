@@ -22,10 +22,15 @@ from lrrep.io import save
 
 
 def _month_end(s: pd.Series | pd.DatetimeIndex) -> pd.Series:
+    """Dates -> month-end timestamps."""
     return pd.to_datetime(s) + pd.offsets.MonthEnd(0)
 
 
 def make_fake_data(seed: int | None = None) -> dict[str, pd.DataFrame]:
+    """Simulate every contract file (see the module docstring). Returns {file name: DataFrame}.
+
+    Settings come from CFG['fake'] (number of stocks, factors, characteristics, date range); the
+    random seed from CFG['seed'] unless `seed` is given."""
     f = CFG["fake"]
     rng = np.random.default_rng(CFG["seed"] if seed is None else seed)
     n, k, n_chars = f["n_stocks"], f["n_factors"], f["n_chars"]
@@ -158,6 +163,7 @@ def make_fake_data(seed: int | None = None) -> dict[str, pd.DataFrame]:
 
 
 def main() -> None:
+    """`python -m lrrep.fake`: write every simulated contract file to data/fake/."""
     files = make_fake_data()
     for name, df in files.items():
         p = save(df, name, fake=True)
